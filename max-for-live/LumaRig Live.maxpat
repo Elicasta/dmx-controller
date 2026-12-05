@@ -11,8 +11,8 @@
     "rect": [
       0,
       0,
-      920,
-      500
+      1200,
+      900
     ],
     "openinpresentation": 1,
     "default_fontsize": 12,
@@ -370,8 +370,9 @@
           ],
           "varname": "preset_engine",
           "numinlets": 1,
-          "numoutlets": 4,
+          "numoutlets": 5,
           "outlettype": [
+            "",
             "",
             "",
             "",
@@ -438,6 +439,470 @@
             22
           ],
           "text": "bang"
+        }
+      },
+      {
+        "box": {
+          "id": "master",
+          "maxclass": "live.dial",
+          "patching_rect": [
+            20,
+            485,
+            65,
+            55
+          ],
+          "varname": "master",
+          "parameter_enable": 1,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_longname": "Master %",
+              "parameter_shortname": "Master %",
+              "parameter_type": 0,
+              "parameter_mmin": 0,
+              "parameter_mmax": 100,
+              "parameter_initial": [
+                100
+              ],
+              "parameter_initial_enable": 1,
+              "parameter_unitstyle": 0,
+              "parameter_invisible": 0
+            }
+          },
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            184,
+            88,
+            55
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "mastercmd",
+          "maxclass": "newobj",
+          "patching_rect": [
+            20,
+            550,
+            90,
+            22
+          ],
+          "text": "prepend master"
+        }
+      },
+      {
+        "box": {
+          "id": "fadein",
+          "maxclass": "live.dial",
+          "patching_rect": [
+            120,
+            485,
+            65,
+            55
+          ],
+          "varname": "fadein",
+          "parameter_enable": 1,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_longname": "Fade In (s)",
+              "parameter_shortname": "Fade In (s)",
+              "parameter_type": 0,
+              "parameter_mmin": 0,
+              "parameter_mmax": 10,
+              "parameter_initial": [
+                0.5
+              ],
+              "parameter_initial_enable": 1,
+              "parameter_unitstyle": 0,
+              "parameter_invisible": 0
+            }
+          },
+          "presentation": 1,
+          "presentation_rect": [
+            104,
+            184,
+            88,
+            55
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "fadeincmd",
+          "maxclass": "newobj",
+          "patching_rect": [
+            120,
+            550,
+            90,
+            22
+          ],
+          "text": "prepend fadein"
+        }
+      },
+      {
+        "box": {
+          "id": "fadeout",
+          "maxclass": "live.dial",
+          "patching_rect": [
+            220,
+            485,
+            65,
+            55
+          ],
+          "varname": "fadeout",
+          "parameter_enable": 1,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_longname": "Fade Out (s)",
+              "parameter_shortname": "Fade Out (s)",
+              "parameter_type": 0,
+              "parameter_mmin": 0,
+              "parameter_mmax": 10,
+              "parameter_initial": [
+                0.5
+              ],
+              "parameter_initial_enable": 1,
+              "parameter_unitstyle": 0,
+              "parameter_invisible": 0
+            }
+          },
+          "presentation": 1,
+          "presentation_rect": [
+            200,
+            184,
+            88,
+            55
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "fadeoutcmd",
+          "maxclass": "newobj",
+          "patching_rect": [
+            220,
+            550,
+            90,
+            22
+          ],
+          "text": "prepend fadeout"
+        }
+      },
+      {
+        "box": {
+          "id": "speed",
+          "maxclass": "live.dial",
+          "patching_rect": [
+            320,
+            485,
+            65,
+            55
+          ],
+          "varname": "speed",
+          "parameter_enable": 1,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_longname": "FX Speed",
+              "parameter_shortname": "FX Speed",
+              "parameter_type": 0,
+              "parameter_mmin": 0.25,
+              "parameter_mmax": 4,
+              "parameter_initial": [
+                1
+              ],
+              "parameter_initial_enable": 1,
+              "parameter_unitstyle": 0,
+              "parameter_invisible": 0
+            }
+          },
+          "presentation": 1,
+          "presentation_rect": [
+            296,
+            184,
+            88,
+            55
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "speedcmd",
+          "maxclass": "newobj",
+          "patching_rect": [
+            320,
+            550,
+            90,
+            22
+          ],
+          "text": "prepend speed"
+        }
+      },
+      {
+        "box": {
+          "id": "blackout",
+          "maxclass": "live.toggle",
+          "patching_rect": [
+            440,
+            485,
+            65,
+            55
+          ],
+          "varname": "blackout",
+          "parameter_enable": 1,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_longname": "Blackout",
+              "parameter_shortname": "Blackout",
+              "parameter_type": 2,
+              "parameter_enum": [
+                "Off",
+                "On"
+              ],
+              "parameter_initial": [
+                0
+              ],
+              "parameter_initial_enable": 1,
+              "parameter_invisible": 0
+            }
+          },
+          "presentation": 1,
+          "presentation_rect": [
+            400,
+            184,
+            80,
+            55
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "blackoutcmd",
+          "maxclass": "newobj",
+          "patching_rect": [
+            440,
+            550,
+            110,
+            22
+          ],
+          "text": "prepend blackout"
+        }
+      },
+      {
+        "box": {
+          "id": "stoppreview",
+          "maxclass": "message",
+          "patching_rect": [
+            20,
+            600,
+            95,
+            22
+          ],
+          "text": "Stop Preview",
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            244,
+            96,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "stopprevcmd",
+          "maxclass": "message",
+          "patching_rect": [
+            130,
+            600,
+            90,
+            22
+          ],
+          "text": "stoppreview"
+        }
+      },
+      {
+        "box": {
+          "id": "stopall",
+          "maxclass": "message",
+          "patching_rect": [
+            240,
+            600,
+            80,
+            22
+          ],
+          "text": "Clear All",
+          "presentation": 1,
+          "presentation_rect": [
+            115,
+            244,
+            75,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "stopallcmd",
+          "maxclass": "message",
+          "patching_rect": [
+            330,
+            600,
+            55,
+            22
+          ],
+          "text": "stopall"
+        }
+      },
+      {
+        "box": {
+          "id": "viewer",
+          "maxclass": "jsui",
+          "patching_rect": [
+            20,
+            640,
+            500,
+            220
+          ],
+          "filename": "lumarig-preview.js",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            275,
+            772,
+            180
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "metrostart",
+          "maxclass": "newobj",
+          "patching_rect": [
+            660,
+            480,
+            80,
+            22
+          ],
+          "text": "loadmess 1"
+        }
+      },
+      {
+        "box": {
+          "id": "metro",
+          "maxclass": "newobj",
+          "patching_rect": [
+            660,
+            515,
+            80,
+            22
+          ],
+          "text": "qmetro 33"
+        }
+      },
+      {
+        "box": {
+          "id": "tick",
+          "maxclass": "message",
+          "patching_rect": [
+            660,
+            550,
+            40,
+            22
+          ],
+          "text": "tick"
+        }
+      },
+      {
+        "box": {
+          "id": "hostready",
+          "maxclass": "newobj",
+          "patching_rect": [
+            800,
+            480,
+            100,
+            22
+          ],
+          "text": "live.thisdevice"
+        }
+      },
+      {
+        "box": {
+          "id": "songpathmsg",
+          "maxclass": "message",
+          "patching_rect": [
+            800,
+            515,
+            95,
+            22
+          ],
+          "text": "path live_set"
+        }
+      },
+      {
+        "box": {
+          "id": "songpath",
+          "maxclass": "newobj",
+          "patching_rect": [
+            800,
+            550,
+            70,
+            22
+          ],
+          "text": "live.path"
+        }
+      },
+      {
+        "box": {
+          "id": "hosttempo",
+          "maxclass": "newobj",
+          "patching_rect": [
+            790,
+            590,
+            165,
+            22
+          ],
+          "text": "live.observer @property tempo"
+        }
+      },
+      {
+        "box": {
+          "id": "hosttempocmd",
+          "maxclass": "newobj",
+          "patching_rect": [
+            790,
+            625,
+            125,
+            22
+          ],
+          "text": "prepend tempo"
+        }
+      },
+      {
+        "box": {
+          "id": "hostplaying",
+          "maxclass": "newobj",
+          "patching_rect": [
+            965,
+            590,
+            165,
+            22
+          ],
+          "text": "live.observer @property is_playing"
+        }
+      },
+      {
+        "box": {
+          "id": "hostplayingcmd",
+          "maxclass": "newobj",
+          "patching_rect": [
+            965,
+            625,
+            125,
+            22
+          ],
+          "text": "prepend playing"
         }
       }
     ],
@@ -678,6 +1143,318 @@
           ],
           "destination": [
             "slot",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "master",
+            0
+          ],
+          "destination": [
+            "mastercmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "mastercmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "fadein",
+            0
+          ],
+          "destination": [
+            "fadeincmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "fadeincmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "fadeout",
+            0
+          ],
+          "destination": [
+            "fadeoutcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "fadeoutcmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "speed",
+            0
+          ],
+          "destination": [
+            "speedcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "speedcmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "blackout",
+            0
+          ],
+          "destination": [
+            "blackoutcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "blackoutcmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "stoppreview",
+            0
+          ],
+          "destination": [
+            "stopprevcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "stopprevcmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "stopall",
+            0
+          ],
+          "destination": [
+            "stopallcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "stopallcmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "js",
+            4
+          ],
+          "destination": [
+            "viewer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "metrostart",
+            0
+          ],
+          "destination": [
+            "metro",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "metro",
+            0
+          ],
+          "destination": [
+            "tick",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "tick",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "hostready",
+            0
+          ],
+          "destination": [
+            "songpathmsg",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "songpathmsg",
+            0
+          ],
+          "destination": [
+            "songpath",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "songpath",
+            0
+          ],
+          "destination": [
+            "hosttempo",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "hosttempo",
+            0
+          ],
+          "destination": [
+            "hosttempocmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "hosttempocmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "songpath",
+            0
+          ],
+          "destination": [
+            "hostplaying",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "hostplaying",
+            0
+          ],
+          "destination": [
+            "hostplayingcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "hostplayingcmd",
+            0
+          ],
+          "destination": [
+            "js",
             0
           ]
         }
