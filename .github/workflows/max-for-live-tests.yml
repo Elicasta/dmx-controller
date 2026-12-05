@@ -15,4 +15,8 @@ jobs:
       - run: node --check max-for-live/lumarig-preview-link.js
       - run: node --check max-for-live/lumarig-preview.js
       - run: node --check max-for-live/lumarig-designer.js
+      - run: node --check max-for-live/lumarig-propresenter.js
+      - run: node --check max-for-live/lumarig-dmx-output.js
+      - run: node --check max-for-live/propresenter-client.cjs
+      - run: node --check max-for-live/dmx-output.cjs
       - run: node -e "JSON.parse(require('node:fs').readFileSync('max-for-live/LumaRig Live.maxpat','utf8'))"

@@ -1,0 +1,7 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {render,usbFrame,artnetFrame,privateIPv4}=require('./dmx-output.cjs');
+const fixture={universe:1,address:6,channels:['dimmer','red','green','blue'],rgb:[128,64,0]};
+test('patch resolves actual channel values, including dimmer compensation',()=>{const frame=render({version:1,fixtures:[fixture]}).get(1);assert.deepEqual([...frame.slice(5,9)],[128,255,128,0]);assert.equal(frame[4],0);assert.equal(frame[9],0);});
+test('unsupported profiles and collisions cannot arm',()=>{assert.throws(()=>render({version:1,fixtures:[fixture,{...fixture,address:7}]}),/collision/);assert.throws(()=>render({version:1,fixtures:[{...fixture,channels:['pan','dimmer']}]}),/Unsupported/);assert.throws(()=>render({version:1,fixtures:[]}));assert.throws(()=>render({version:1,fixtures:[{...fixture,address:510}]}));});
+test('USB Pro packet is full universe with zero start code, Art-Net uses zero-based universe',()=>{const f=Buffer.alloc(512);f[0]=11;f[511]=99;const usb=usbFrame(f);assert.equal(usb.length,518);assert.deepEqual([...usb.slice(0,6)],[126,6,1,2,0,11]);assert.equal(usb[516],99);assert.equal(usb[517],231);const a=artnetFrame(2,f,3);assert.equal(a.length,530);assert.equal(a.readUInt16LE(8),0x5000);assert.equal(a.readUInt16LE(14),1);assert.equal(a.readUInt16BE(16),512);assert.equal(a[18],11);assert.equal(a[529],99);assert.ok(privateIPv4('10.0.0.5'));assert.ok(!privateIPv4('8.8.8.8'));});
