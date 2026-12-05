@@ -65,7 +65,7 @@ var catalog=[];
 function loadcatalog(){try{var path=arrayfromargs(arguments).join(" ");var doc=readJsonFile(path);if(doc.version!==1||!Array.isArray(doc.profiles)||doc.profiles.length>10000)throw Error("Invalid OFL catalog");catalog=doc.profiles;designerstate();status("Loaded "+catalog.length+" OFL profiles; search by brand or model");}catch(e){status(e.message);}}
 function searchfixtures(){var q=norm(arrayfromargs(arguments).join(" "));var found=catalog.map(function(f,i){return {f:f,i:i};}).filter(function(x){return norm(x.f.manufacturer+" "+x.f.model).indexOf(q)>=0;}).slice(0,15);outlet(2,["set",found.map(function(x){return "["+x.i+"] "+x.f.manufacturer+" "+x.f.model+" | "+x.f.modes.map(function(m,j){return j+":"+m.name+" ("+m.channels.length+"ch)";}).join(", ");}).join("\n")||"No matching fixtures"]);status("Use patch PROFILE MODE UNIVERSE ADDRESS QUANTITY GROUP");}
 function patchfixture(profileIndex,modeIndex,universe,address,quantity){try{var group=cleanGroup(arrayfromargs(arguments).slice(5).join(" "));if(!integer(profileIndex,0,catalog.length-1)||!integer(modeIndex,0,511)||!integer(quantity,1,128))throw Error("Invalid profile, mode or quantity");var f=catalog[profileIndex],m=f.modes[modeIndex];if(!m)throw Error("Mode not found");var next=playback.rig.slice();for(var i=0;i<quantity;i++)next.push({id:"u"+universe+"a"+(address+i*m.channels.length),manufacturer:f.manufacturer,model:f.model,mode:m.name,universe:universe,address:address+i*m.channels.length,group:group,channels:m.channels});commitRig(next);status("Patched "+quantity+" "+f.model+" in "+group);}catch(e){status(e.message);}}
-function commitRig(next){next=validateRig(next);var names=syncGroups(playback,next);allOff(playback,now(),true);playback.rig=next;playback.groups=names;notifyclients();showrig();designerstate();tick();}
+function commitRig(next){next=validateRig(next);var names=syncGroups(playback,next);releasemoment(now(),true);allOff(playback,now(),true);playback.rig=next;playback.groups=names;notifyclients();showrig();designerstate();tick();}
 function showrig(){outlet(2,["set",playback.rig.map(function(f){return f.id+" "+f.manufacturer+" "+f.model+" | "+f.group+" | "+f.mode;}).join("\n")||"Demo rig (no fixtures patched)"]);}
 function unpatch(id){try{var next=playback.rig.filter(function(f){return f.id!==String(id);});if(next.length===playback.rig.length)throw Error("Fixture not found");commitRig(next);}catch(e){status(e.message);}}
 function importrig(){try{var raw=readJsonFile(arrayfromargs(arguments).join(" "));if(!raw||raw.version!==1)throw Error("Expected LumaRig Live rig v1");commitRig(raw.fixtures);}catch(e){status(e.message);}}
@@ -101,6 +101,28 @@ var playback = newPlayback();
 var bank = starter();
 var services=[];
 var selected = 36;
+// A service moment is a separate, held preview voice, not a long MIDI note.
+var momentNote=-1,momentSeen=0;
+function releasemoment(t,immediate){
+ if(immediate)playback.voices=playback.voices.filter(function(v){return v.preview!=="moment";});
+ else playback.voices.forEach(function(v){if(v.preview==="moment")releaseVoice(v,t,(v.releaseOverride===undefined?playback.release:v.releaseOverride)*1000);});
+ momentNote=-1;momentSeen=0;
+}
+function servicemoment(n){
+ var t=now();
+ if(n===-1){if(momentNote!==-1)releasemoment(t,false);return;}
+ if(!validNote(n))return;
+ var p=lookup(bank,n);
+ if(!p||!parseLayers(p.command,groupsFor(playback))){releasemoment(t,false);return;}
+ if(momentNote!==n||!playback.voices.some(function(v){return v.preview==="moment"&&v.note===n&&v.off===null;})){
+  releasemoment(t,false);
+  if(!gateOn(playback,p,t,"moment"))return;
+  momentNote=n;
+ }
+ momentSeen=t;
+}
+function expiremoment(t){if(momentNote!==-1&&t-momentSeen>1000)releasemoment(t,true);}
+
 function status(s){outlet(3,["set",s]);}
 function refresh(){
   var p=lookup(bank,selected);
@@ -112,15 +134,15 @@ function refresh(){
 function loadbang(){refresh();}
 function selectslot(n){if(!validNote(n)){status("Invalid MIDI note");return;}selected=n;refresh();}
 function save(){try{var p=parseDraft(selected,arrayfromargs(arguments).join(" "));if(!parseLayers(p.command,groupsFor(playback)))throw new Error("Unsupported layer: use group, color, intensity and pulse/chase/alternate; separate with semicolons");bank=put(bank,p);notifyclients();refresh();status("Saved "+noteLabel(selected)+" · "+p.name);}catch(e){status(e.message);}}
-function deletepreset(){gateOff(playback,selected,now(),false);gateOff(playback,selected,now(),true);bank=remove(bank,selected);notifyclients();refresh();status("Cleared "+noteLabel(selected));}
+function deletepreset(){if(momentNote===selected)releasemoment(now(),true);gateOff(playback,selected,now(),false);gateOff(playback,selected,now(),true);bank=remove(bank,selected);notifyclients();refresh();status("Cleared "+noteLabel(selected));}
 function emitPreset(kind,p){outlet(0,[kind,p.note,p.name,p.command]);}
 function now(){return Date.now();}
 function previewPacket(p,frame){var fixtures=[],rows=Object.create(null);frame.forEach(function(row){rows[row.name]=row.lights.slice();});p.rig.forEach(function(f){var rgb=rows[f.group]&&rows[f.group].shift();if(rgb)fixtures.push({universe:f.universe,address:f.address,footprint:f.channels.length,rgb:rgb});});return {version:1,fixtures:fixtures};}
-function tick(){var frame=renderFrame(playback,now());outlet(4,["frame",JSON.stringify(frame)]);if(playback.rig.length)outlet(5,["previewpacket",JSON.stringify(previewPacket(playback,frame))]);}
+function tick(){var t=now();expiremoment(t);var frame=renderFrame(playback,t);outlet(4,["frame",JSON.stringify(frame)]);if(playback.rig.length)outlet(5,["previewpacket",JSON.stringify(previewPacket(playback,frame))]);}
 function midi(n,v){if(!validNote(n)||!validNote(v))return;var p=lookup(bank,n),t=now();if(v===0){var active=playback.voices.some(function(x){return x.note===n&&!x.preview&&x.off===null;});gateOff(playback,n,t,false);if(active)outlet(0,["release",n]);return;}if(!p)return;if(!gateOn(playback,p,t,false)){status("Preview unsupported: "+p.name);return;}emitPreset("trigger",p);status("Playing "+noteLabel(n)+" · "+p.name+" (offline)");}
-function preview(){var p=lookup(bank,selected);if(!p){status("Empty slot");return;}var t=now();playback.voices.forEach(function(v){if(v.preview)releaseVoice(v,t,(v.releaseOverride===undefined?playback.release:v.releaseOverride)*1000);});if(!gateOn(playback,p,t,true)){status("Unsupported preview command");return;}emitPreset("preview",p);status("Auditioning "+p.name+" · use Stop Preview");}
-function stoppreview(){var t=now();playback.voices.forEach(function(v){if(v.preview)releaseVoice(v,t,(v.releaseOverride===undefined?playback.release:v.releaseOverride)*1000);});}
-function stopall(){allOff(playback,now(),true);tick();status("Stopped · offline");}
+function preview(){var p=lookup(bank,selected);if(!p){status("Empty slot");return;}var t=now();playback.voices.forEach(function(v){if(v.preview===true)releaseVoice(v,t,(v.releaseOverride===undefined?playback.release:v.releaseOverride)*1000);});if(!gateOn(playback,p,t,true)){status("Unsupported preview command");return;}emitPreset("preview",p);status("Auditioning "+p.name+" · use Stop Preview");}
+function stoppreview(){var t=now();playback.voices.forEach(function(v){if(v.preview===true)releaseVoice(v,t,(v.releaseOverride===undefined?playback.release:v.releaseOverride)*1000);});}
+function stopall(){releasemoment(now(),true);allOff(playback,now(),true);tick();status("Stopped · offline");}
 function playing(v){if(v===0)stopall();}
 function master(v){if(typeof v==="number"&&isFinite(v))playback.master=clamp(v,0,100)/100;}
 function fadein(v){if(typeof v==="number"&&isFinite(v))playback.attack=clamp(v,0,10);}
@@ -130,4 +152,4 @@ function tempo(v){if(typeof v==="number"&&isFinite(v)){advance(playback,now());p
 function blackout(v){playback.blackout=!!v;tick();}
 
 function getvalueof(){return JSON.stringify({version:1,presets:bank.presets,rig:playback.rig,groups:playback.groups,services:services});}
-function setvalueof(){var args=arrayfromargs(arguments);try{var raw=JSON.parse(args.join(" ")),next=validateBank(raw),nextRig=validateRig(raw.rig||[]),nextGroups=raw.groups==null?null:validateGroups(raw.groups);if(nextGroups&&nextRig.some(function(f){return nextGroups.indexOf(f.group)<0;}))throw Error("Rig references missing group");var nextServices=validateServices(raw.services||[]);bank=next;services=nextServices;allOff(playback,now(),true);playback.rig=nextRig;playback.groups=nextGroups;refresh();}catch(e){status("Bank restore rejected: "+e.message);}}
+function setvalueof(){var args=arrayfromargs(arguments);try{var raw=JSON.parse(args.join(" ")),next=validateBank(raw),nextRig=validateRig(raw.rig||[]),nextGroups=raw.groups==null?null:validateGroups(raw.groups);if(nextGroups&&nextRig.some(function(f){return nextGroups.indexOf(f.group)<0;}))throw Error("Rig references missing group");var nextServices=validateServices(raw.services||[]);bank=next;services=nextServices;releasemoment(now(),true);allOff(playback,now(),true);playback.rig=nextRig;playback.groups=nextGroups;refresh();}catch(e){status("Bank restore rejected: "+e.message);}}
