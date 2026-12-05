@@ -1,0 +1,115 @@
+// LumaRig Live preset bank. Max js, ES5-compatible. No hardware output.
+function validNote(n){return typeof n==="number"&&isFinite(n)&&Math.floor(n)===n&&n>=0&&n<=127;}
+
+function noteLabel(n){return ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"][n%12]+(Math.floor(n/12)-2);}
+
+function makePreset(note,name,command,fadeIn,fadeOut){if(!validNote(note))throw new Error("MIDI note must be 0–127");if(typeof name!=="string"||typeof command!=="string")throw new Error("Name and command must be text");name=name.trim();command=command.trim();if(!name||name.length>80||!command||command.length>512||/[\r\n\u0000]/.test(name+command))throw new Error("Name 1–80 and command 1–512 characters, one line each");var p={note:note,name:name,command:command};if(fadeIn!==undefined){if(typeof fadeIn!=="number"||!isFinite(fadeIn)||fadeIn<0||fadeIn>10)throw new Error("Fade in must be 0–10 seconds");p.fadeIn=fadeIn;}if(fadeOut!==undefined){if(typeof fadeOut!=="number"||!isFinite(fadeOut)||fadeOut<0||fadeOut>10)throw new Error("Fade out must be 0–10 seconds");p.fadeOut=fadeOut;}return p;}
+
+function starter(){return {version:1,presets:[[36,"House Warm","House warm white at 70%"],[37,"Deep Worship","Back row deep blue at 35%"],[38,"Purple Wash","Stage purple at 50%"],[39,"Red Pulse","Back row red pulse every beat at 60%"],[40,"Full White","Stage white at 80%"],[41,"Celebration","Stage alternate gold and white every beat"],[42,"Blue Chase","Back row blue chase left to right"],[43,"Blackout","Blackout all controlled fixtures"]].map(function(p){return makePreset(p[0],p[1],p[2]);}).concat([makePreset(44,"Praise Chorus","House warm white at 60%; Back row red pulse at 80%; Stage left blue chase at 100%; Stage right purple chase at 100%; Front white at 40%",0.5,2)])};}
+
+function lookup(bank,n){for(var i=0;i<bank.presets.length;i++)if(bank.presets[i].note===n)return bank.presets[i];return null;}
+
+function validateBank(raw){if(!raw||raw.version!==1||!Array.isArray(raw.presets)||raw.presets.length>128)throw new Error("Unsupported preset bank");var seen={};var presets=raw.presets.map(function(p){if(!p||seen[p.note])throw new Error("Duplicate or invalid MIDI note");var v=makePreset(p.note,p.name,p.command,p.fadeIn,p.fadeOut);seen[v.note]=true;return v;});presets.sort(function(a,b){return a.note-b.note;});return {version:1,presets:presets};}
+
+function put(bank,p){p=makePreset(p.note,p.name,p.command,p.fadeIn,p.fadeOut);return validateBank({version:1,presets:bank.presets.filter(function(x){return x.note!==p.note;}).concat([p])});}
+
+function remove(bank,n){if(!validNote(n))throw new Error("Invalid MIDI note");return {version:1,presets:bank.presets.filter(function(p){return p.note!==n;})};}
+
+function midiRecall(bank,n,v){if(!validNote(n)||!validNote(v)||v===0)return null;return lookup(bank,n);}
+
+function parseDraft(n,s){var parts=s.split("|");if(parts.length<2||parts.length>4)throw new Error("Use Name | command | fade in | fade out");function optional(x){return x===undefined||!x.trim()||x.trim().toLowerCase()==="auto"?undefined:Number(x.trim());}return makePreset(n,parts[0],parts[1],optional(parts[2]),optional(parts[3]));}
+function formatDraft(p){if(!p)return "";return p.name+" | "+p.command+(p.fadeIn!==undefined||p.fadeOut!==undefined?" | "+(p.fadeIn===undefined?"auto":p.fadeIn)+" | "+(p.fadeOut===undefined?"auto":p.fadeOut):"");}
+
+autowatch = 0;
+inlets = 1;
+outlets = 6;
+function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n));}
+
+
+var demoGroups=["house","front","back row","stage left","stage right"];
+function norm(s){return String(s).toLowerCase().trim().replace(/\s+/g," ");}
+function integer(n,min,max){return typeof n==="number"&&isFinite(n)&&Math.floor(n)===n&&n>=min&&n<=max;}
+function cleanGroup(s){var v=norm(s);if(!/^[a-z0-9][a-z0-9 -]{0,47}$/.test(v)||/^(all|everything|stage|blackout)$/.test(v))throw Error("Invalid or reserved group");return v;}
+function validateRig(raw){
+ if(!Array.isArray(raw)||raw.length>512)throw Error("Rig must contain at most 512 fixtures");
+ var used={},ids={},out=[];
+ raw.forEach(function(f){
+  if(!f||typeof f.id!=="string"||!f.id||ids[f.id]||typeof f.model!=="string"||typeof f.manufacturer!=="string"||typeof f.mode!=="string"||!integer(f.universe,1,32768)||!integer(f.address,1,512)||!Array.isArray(f.channels)||!f.channels.length||f.channels.length>512||f.address+f.channels.length-1>512)throw Error("Invalid fixture or DMX footprint");
+  var group=cleanGroup(f.group);ids[f.id]=true;
+  var channels=f.channels.map(function(c,i){if(!c||c.offset!==i||typeof c.label!=="string"||typeof c.parameter!=="string")throw Error("Invalid channel mapping");var key=f.universe+":"+(f.address+i);if(used[key])throw Error("DMX collision at "+key);used[key]=true;return {offset:i,label:c.label,parameter:c.parameter};});
+  out.push({id:f.id,manufacturer:f.manufacturer,model:f.model,mode:f.mode,universe:f.universe,address:f.address,group:group,channels:channels});
+ });return out;
+}
+function groupsFor(p){if(!p.rig.length)return demoGroups.slice();var names=[];p.rig.forEach(function(f){if(names.indexOf(f.group)<0)names.push(f.group);});return names;}
+function fixturesFor(p,g){return p.rig.filter(function(f){return f.group===g;});}
+function previewColor(rgb,f){if(!f)return rgb;var caps=f.channels.map(function(c){return c.parameter;});if(caps.indexOf("red")>=0&&caps.indexOf("green")>=0&&caps.indexOf("blue")>=0)return rgb;if(caps.indexOf("white")>=0||caps.indexOf("dimmer")>=0){var v=Math.round(Math.max.apply(Math,rgb));return [v,v,v];}return [0,0,0];}
+function readJsonFile(path){var f=new File(path,"read");if(!f.isopen)throw Error("Cannot open "+path);try{if(f.eof>20000000)throw Error("JSON exceeds 20 MB");return JSON.parse(f.readstring(f.eof));}finally{f.close();}}
+var catalog=[];
+function loadcatalog(){try{var path=arrayfromargs(arguments).join(" ");var doc=readJsonFile(path);if(doc.version!==1||!Array.isArray(doc.profiles)||doc.profiles.length>10000)throw Error("Invalid OFL catalog");catalog=doc.profiles;status("Loaded "+catalog.length+" OFL profiles; search by brand or model");}catch(e){status(e.message);}}
+function searchfixtures(){var q=norm(arrayfromargs(arguments).join(" "));var found=catalog.map(function(f,i){return {f:f,i:i};}).filter(function(x){return norm(x.f.manufacturer+" "+x.f.model).indexOf(q)>=0;}).slice(0,15);outlet(2,["set",found.map(function(x){return "["+x.i+"] "+x.f.manufacturer+" "+x.f.model+" | "+x.f.modes.map(function(m,j){return j+":"+m.name+" ("+m.channels.length+"ch)";}).join(", ");}).join("\n")||"No matching fixtures"]);status("Use patch PROFILE MODE UNIVERSE ADDRESS QUANTITY GROUP");}
+function patchfixture(profileIndex,modeIndex,universe,address,quantity){try{var group=cleanGroup(arrayfromargs(arguments).slice(5).join(" "));if(!integer(profileIndex,0,catalog.length-1)||!integer(modeIndex,0,511)||!integer(quantity,1,128))throw Error("Invalid profile, mode or quantity");var f=catalog[profileIndex],m=f.modes[modeIndex];if(!m)throw Error("Mode not found");var next=playback.rig.slice();for(var i=0;i<quantity;i++)next.push({id:"u"+universe+"a"+(address+i*m.channels.length),manufacturer:f.manufacturer,model:f.model,mode:m.name,universe:universe,address:address+i*m.channels.length,group:group,channels:m.channels});commitRig(next);status("Patched "+quantity+" "+f.model+" in "+group);}catch(e){status(e.message);}}
+function commitRig(next){next=validateRig(next);allOff(playback,now(),true);playback.rig=next;notifyclients();showrig();tick();}
+function showrig(){outlet(2,["set",playback.rig.map(function(f){return f.id+" "+f.manufacturer+" "+f.model+" | "+f.group+" | "+f.mode;}).join("\n")||"Demo rig (no fixtures patched)"]);}
+function unpatch(id){try{var next=playback.rig.filter(function(f){return f.id!==String(id);});if(next.length===playback.rig.length)throw Error("Fixture not found");commitRig(next);}catch(e){status(e.message);}}
+function importrig(){try{var raw=readJsonFile(arrayfromargs(arguments).join(" "));if(!raw||raw.version!==1)throw Error("Expected LumaRig Live rig v1");commitRig(raw.fixtures);}catch(e){status(e.message);}}
+
+function parseLook(command,groupNames){
+ var s=norm(command),targets=[],groups=groupNames||demoGroups;
+ if(/\b(blackout|all|everything)\b/.test(s))targets=groups.slice();
+ else {var names=groups.slice().sort(function(a,b){return b.length-a.length;});var remainder=" "+s+" ";names.forEach(function(name){var re=new RegExp("\\b"+name+"\\b","g");if(re.test(remainder)){targets.push(name);remainder=remainder.replace(new RegExp("\\b"+name+"\\b","g")," ");}});if(!targets.length&&/\bstage\b/.test(s))targets=groups.filter(function(g){return g!=="house";});}
+ var palette={"warm white":[255,216,160],"deep blue":[20,70,255],"white":[255,255,255],"red":[255,0,0],"blue":[30,100,255],"purple":[145,65,255],"amber":[255,145,30],"gold":[255,190,45],"green":[0,200,80],"pink":[255,70,150]};
+ var colors=[],match,rx=/warm white|deep blue|white|red|blue|purple|amber|gold|green|pink/g;while((match=rx.exec(s)))colors.push(palette[match[0]]);
+ var black=/\bblackout\b/.test(s);if(/\b(except|strobe|pan|tilt|gobo|zoom|uv)\b/.test(s)||!targets.length||(!black&&!colors.length))return null;
+ var m=s.match(/(\d+(?:\.\d+)?)\s*%/);if(m&&Number(m[1])>100)return null;var rate=s.match(/every\s+(\d+(?:\.\d+)?)\s+beats?/);var period=rate?Number(rate[1]):/every half beat/.test(s)?0.5:1;if(period<0.5||period>64)return null;
+ if(!black&&colors.length>1&&!/\balternate\b/.test(s))return null;return {targets:targets,colors:black?[[0,0,0]]:colors,level:black?0:m?Number(m[1])/100:0.7,fx:black?"static":/\balternate\b/.test(s)&&colors.length>1?"alternate":/\bchase\b/.test(s)?"chase":/\b(pulse|flash|flashing)\b/.test(s)?"pulse":"static",reverse:/right to left/.test(s),periodBeats:period,black:black};
+}
+
+function parseLayers(command,groups){var parts=command.split(";");if(parts.length>8)return null;var out=[];for(var i=0;i<parts.length;i++){var look=parseLook(parts[i].trim(),groups);if(!look)return null;out.push(look);}return out;}
+function newPlayback(){return {rig:[],voices:[],master:1,attack:0.5,release:0.5,speed:1,bpm:120,blackout:false,phase:0,last:null};}
+
+function envelope(v,t){return v.off===null?(v.attack<=0?1:clamp((t-v.on)/v.attack,0,1)):v.release<=0?0:v.offLevel*clamp(1-(t-v.off)/v.release,0,1);}
+
+function releaseVoice(v,t,ms){if(v.off===null){v.offLevel=envelope(v,t);v.off=t;v.release=ms;}}
+
+function advance(p,t){if(p.last!==null)p.phase+=Math.max(0,t-p.last)*p.bpm/60000*p.speed;p.last=t;p.voices=p.voices.filter(function(v){return v.off===null||envelope(v,t)>0;});}
+
+function gateOn(p,preset,t,preview){advance(p,t);var looks=parseLayers(preset.command,groupsFor(p));if(!looks)return false;for(var i=0;i<p.voices.length;i++)if(p.voices[i].note===preset.note&&p.voices[i].preview===preview)releaseVoice(p.voices[i],t,(p.voices[i].releaseOverride===undefined?p.release:p.voices[i].releaseOverride)*1000);p.voices.push({note:preset.note,looks:looks,on:t,attack:(preset.fadeIn===undefined?p.attack:preset.fadeIn)*1000,releaseOverride:preset.fadeOut,off:null,offLevel:0,release:0,phase:p.phase,preview:preview});if(p.voices.length>256)p.voices.shift();return true;}
+
+function gateOff(p,n,t,preview){advance(p,t);p.voices.forEach(function(v){if(v.note===n&&v.preview===preview)releaseVoice(v,t,(v.releaseOverride===undefined?p.release:v.releaseOverride)*1000);});}
+
+function allOff(p,t,immediate){advance(p,t);if(immediate)p.voices=[];else p.voices.forEach(function(v){releaseVoice(v,t,(v.releaseOverride===undefined?p.release:v.releaseOverride)*1000);});}
+
+function renderFrame(p,t){advance(p,t);var groups=groupsFor(p),out=[];for(var g=0;g<groups.length;g++){var lights=[],fixtures=fixturesFor(p,groups[g]),count=p.rig.length?fixtures.length:8;for(var i=0;i<count;i++){var rgb=[0,0,0];for(var j=0;j<p.voices.length;j++){var v=p.voices[j],l=null;for(var z=0;z<v.looks.length;z++){if(v.looks[z].targets.indexOf(groups[g])>=0)l=v.looks[z];}if(!l)continue;var a=envelope(v,t),phase=Math.max(0,p.phase-v.phase)/l.periodBeats,idx=l.reverse?count-1-i:i,fx=1,col=l.colors[0];if(l.fx==="pulse")fx=(Math.cos(phase*Math.PI*2)+1)/2;if(l.fx==="chase")fx=Math.floor(phase)%count===idx?1:0.08;if(l.fx==="alternate")col=l.colors[(Math.floor(phase)+idx)%l.colors.length];for(var k=0;k<3;k++)rgb[k]=rgb[k]*(1-a)+col[k]*l.level*fx*a;}lights.push(previewColor(rgb.map(function(c){return Math.round(clamp(c*p.master*(p.blackout?0:1),0,255));}),fixtures[i]));}out.push({name:groups[g],lights:lights,patched:p.rig.length>0});}return out;}
+var playback = newPlayback();
+var bank = starter();
+var selected = 36;
+function status(s){outlet(3,["set",s]);}
+function refresh(){
+  var p=lookup(bank,selected);
+  outlet(1,["set",formatDraft(p)]);
+  var lines=bank.presets.map(function(x){return noteLabel(x.note)+" ["+x.note+"]  "+x.name;});
+  outlet(2,["set",lines.join("\n")||"Empty bank"]);
+  status("Slot "+noteLabel(selected)+" ["+selected+"]"+(p?" · "+p.name:" · Empty"));
+}
+function loadbang(){refresh();}
+function selectslot(n){if(!validNote(n)){status("Invalid MIDI note");return;}selected=n;refresh();}
+function save(){try{var p=parseDraft(selected,arrayfromargs(arguments).join(" "));if(!parseLayers(p.command,groupsFor(playback)))throw new Error("Unsupported layer: use group, color, intensity and pulse/chase/alternate; separate with semicolons");bank=put(bank,p);notifyclients();refresh();status("Saved "+noteLabel(selected)+" · "+p.name);}catch(e){status(e.message);}}
+function deletepreset(){gateOff(playback,selected,now(),false);gateOff(playback,selected,now(),true);bank=remove(bank,selected);notifyclients();refresh();status("Cleared "+noteLabel(selected));}
+function emitPreset(kind,p){outlet(0,[kind,p.note,p.name,p.command]);}
+function now(){return Date.now();}
+function previewPacket(p,frame){var fixtures=[],rows={};frame.forEach(function(row){rows[row.name]=row.lights.slice();});p.rig.forEach(function(f){var rgb=rows[f.group]&&rows[f.group].shift();if(rgb)fixtures.push({universe:f.universe,address:f.address,footprint:f.channels.length,rgb:rgb});});return {version:1,fixtures:fixtures};}
+function tick(){var frame=renderFrame(playback,now());outlet(4,["frame",JSON.stringify(frame)]);if(playback.rig.length)outlet(5,["previewpacket",JSON.stringify(previewPacket(playback,frame))]);}
+function midi(n,v){if(!validNote(n)||!validNote(v))return;var p=lookup(bank,n),t=now();if(v===0){var active=playback.voices.some(function(x){return x.note===n&&!x.preview&&x.off===null;});gateOff(playback,n,t,false);if(active)outlet(0,["release",n]);return;}if(!p)return;if(!gateOn(playback,p,t,false)){status("Preview unsupported: "+p.name);return;}emitPreset("trigger",p);status("Playing "+noteLabel(n)+" · "+p.name+" (offline)");}
+function preview(){var p=lookup(bank,selected);if(!p){status("Empty slot");return;}var t=now();playback.voices.forEach(function(v){if(v.preview)releaseVoice(v,t,(v.releaseOverride===undefined?playback.release:v.releaseOverride)*1000);});if(!gateOn(playback,p,t,true)){status("Unsupported preview command");return;}emitPreset("preview",p);status("Auditioning "+p.name+" · use Stop Preview");}
+function stoppreview(){var t=now();playback.voices.forEach(function(v){if(v.preview)releaseVoice(v,t,(v.releaseOverride===undefined?playback.release:v.releaseOverride)*1000);});}
+function stopall(){allOff(playback,now(),true);tick();status("Stopped · offline");}
+function playing(v){if(v===0)stopall();}
+function master(v){if(typeof v==="number"&&isFinite(v))playback.master=clamp(v,0,100)/100;}
+function fadein(v){if(typeof v==="number"&&isFinite(v))playback.attack=clamp(v,0,10);}
+function fadeout(v){if(typeof v==="number"&&isFinite(v))playback.release=clamp(v,0,10);}
+function speed(v){if(typeof v==="number"&&isFinite(v)){advance(playback,now());playback.speed=clamp(v,0.25,4);}}
+function tempo(v){if(typeof v==="number"&&isFinite(v)){advance(playback,now());playback.bpm=clamp(v,20,999);}}
+function blackout(v){playback.blackout=!!v;tick();}
+
+function getvalueof(){return JSON.stringify({version:1,presets:bank.presets,rig:playback.rig});}
+function setvalueof(){var args=arrayfromargs(arguments);try{var raw=JSON.parse(args.join(" ")),next=validateBank(raw),nextRig=validateRig(raw.rig||[]);bank=next;allOff(playback,now(),true);playback.rig=nextRig;refresh();}catch(e){status("Bank restore rejected: "+e.message);}}
