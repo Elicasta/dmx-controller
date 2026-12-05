@@ -73,14 +73,14 @@ function integrationPaint(l){
  txt(10,212,pp.error||("Active slide: "+JSON.stringify(pp.slide||null).slice(0,100)),fg,10);
  ppLibrary.slice(0,4).forEach(function(v,i){txt(10,230+i*15,JSON.stringify(v).slice(0,125),muted,10);});
  txt(10,300,"DMX  |  "+(dmx.mode||"OFFLINE")+"  |  "+(dmx.armed?"ARMED":"DISARMED"),fg,14);
- button(10,310,125,"ARM / DISARM",dmx.armed);button(139,310,95,"Scan USB",false);button(238,310,110,"Disconnect",false);
+ button(10,310,125,"ARM / DISARM",dmx.armed);button(139,310,95,"Scan Anyma",false);button(238,310,110,"Disconnect",false);
  txt(360,327,String(dmx.message||"").slice(0,75),fg,10);
- txt(10,352,"Connect: dmxusb PORT  or  dmxartnet PRIVATE_IP  |  Verify rig and device before arming.",muted);
- if(dmxDevices.length)txt(10,370,dmxDevices.map(function(d){return d.path;}).join(" / ").slice(0,132),muted,10);
+ txt(10,352,"Connect: dmxanyma BUS:DEVICE  |  dmxusb PORT  |  dmxartnet PRIVATE_IP",muted);
+ if(dmxDevices.length)txt(10,370,dmxDevices.map(function(d){return d.path+(d.verified===false?" (unverified)":"");}).join(" / ").slice(0,132),muted,10);
 }
 function integrationClick(x,y){
  if(y>=116&&y<141){var b=ppbuttons().filter(function(v){return x>=v[1]&&x<v[1]+v[2];})[0];if(!b)return;switch(b[0]){case"ARM / DISARM":outlet(0,["pparm",pp.armed?0:1]);break;case"Disable":outlet(0,"ppdisable");break;case"Libraries":outlet(0,["ppread","libraries"]);break;case"Playlists":outlet(0,["ppread","playlists"]);break;case"Prev slide":outlet(0,["pptrigger","previous"]);break;case"Next slide":outlet(0,["pptrigger","next"]);break;case"Test slide":message("Explicit test: type pptrigger slide UUID INDEX after arming");break;}}
- if(y>=310&&y<335){if(x<135)outlet(0,["dmxarm",dmx.armed?0:1]);else if(x<234)outlet(0,"dmxports");else if(x<348)outlet(0,"dmxoff");}
+ if(y>=310&&y<335){if(x<135)outlet(0,["dmxarm",dmx.armed?0:1]);else if(x<234)outlet(0,"dmxanymascan");else if(x<348)outlet(0,"dmxoff");}
 }
 function message(s){notice=String(s);mgraphics.redraw();}
 function ready(){readyFlag=true;outlet(0,"designerstate");message("Ready. Select a lighting MIDI clip and click Load Clip.");}
