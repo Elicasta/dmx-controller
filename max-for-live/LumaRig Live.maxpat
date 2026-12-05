@@ -11,8 +11,8 @@
     "rect": [
       0,
       0,
-      1250,
-      1050
+      1480,
+      1690
     ],
     "openinpresentation": 1,
     "default_fontsize": 12,
@@ -370,8 +370,9 @@
           ],
           "varname": "preset_engine",
           "numinlets": 1,
-          "numoutlets": 6,
+          "numoutlets": 7,
           "outlettype": [
+            "",
             "",
             "",
             "",
@@ -1135,6 +1136,353 @@
             22
           ]
         }
+      },
+      {
+        "box": {
+          "id": "designer",
+          "maxclass": "jsui",
+          "patching_rect": [
+            20,
+            1080,
+            880,
+            410
+          ],
+          "filename": "lumarig-designer.js",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "outlettype": [
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            520,
+            880,
+            410
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "designerready",
+          "maxclass": "message",
+          "patching_rect": [
+            910,
+            1080,
+            55,
+            22
+          ],
+          "text": "ready"
+        }
+      },
+      {
+        "box": {
+          "id": "designerroute",
+          "maxclass": "newobj",
+          "patching_rect": [
+            910,
+            1110,
+            340,
+            22
+          ],
+          "text": "route designerpad designerstate fillpresets saveservice"
+        }
+      },
+      {
+        "box": {
+          "id": "desroute0",
+          "maxclass": "newobj",
+          "patching_rect": [
+            910,
+            1140,
+            145,
+            22
+          ],
+          "text": "prepend designerpad"
+        }
+      },
+      {
+        "box": {
+          "id": "desroute3",
+          "maxclass": "newobj",
+          "patching_rect": [
+            910,
+            1230,
+            145,
+            22
+          ],
+          "text": "prepend saveservice"
+        }
+      },
+      {
+        "box": {
+          "id": "desmsg1",
+          "maxclass": "message",
+          "patching_rect": [
+            1070,
+            1170,
+            110,
+            22
+          ],
+          "text": "designerstate"
+        }
+      },
+      {
+        "box": {
+          "id": "desmsg2",
+          "maxclass": "message",
+          "patching_rect": [
+            1070,
+            1200,
+            110,
+            22
+          ],
+          "text": "fillpresets"
+        }
+      },
+      {
+        "box": {
+          "id": "despulsemetro",
+          "maxclass": "newobj",
+          "patching_rect": [
+            910,
+            1290,
+            85,
+            22
+          ],
+          "text": "qmetro 250"
+        }
+      },
+      {
+        "box": {
+          "id": "despulse",
+          "maxclass": "message",
+          "patching_rect": [
+            910,
+            1320,
+            55,
+            22
+          ],
+          "text": "pulse"
+        }
+      },
+      {
+        "box": {
+          "id": "descmdlabel",
+          "maxclass": "comment",
+          "patching_rect": [
+            20,
+            1510,
+            900,
+            20
+          ],
+          "text": "Designer command (saveset Sunday | addsong 3 | movesong 2 1 | removesong 2 | saveserviceorder Sunday)",
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            938,
+            880,
+            20
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "descmd",
+          "maxclass": "textedit",
+          "patching_rect": [
+            20,
+            1535,
+            790,
+            30
+          ],
+          "keymode": 0,
+          "tabmode": 0,
+          "valuemode": 0,
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            962,
+            790,
+            30
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "desrun",
+          "maxclass": "message",
+          "patching_rect": [
+            820,
+            1535,
+            55,
+            22
+          ],
+          "text": "Run",
+          "presentation": 1,
+          "presentation_rect": [
+            808,
+            966,
+            60,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "desbang",
+          "maxclass": "message",
+          "patching_rect": [
+            910,
+            1350,
+            55,
+            22
+          ],
+          "text": "bang"
+        }
+      },
+      {
+        "box": {
+          "id": "destext",
+          "maxclass": "newobj",
+          "patching_rect": [
+            910,
+            1380,
+            80,
+            22
+          ],
+          "text": "route text"
+        }
+      },
+      {
+        "box": {
+          "id": "desconvert",
+          "maxclass": "newobj",
+          "patching_rect": [
+            910,
+            1410,
+            80,
+            22
+          ],
+          "text": "fromsymbol"
+        }
+      },
+      {
+        "box": {
+          "id": "destrim",
+          "maxclass": "newobj",
+          "patching_rect": [
+            910,
+            1440,
+            80,
+            22
+          ],
+          "text": "list.trim"
+        }
+      },
+      {
+        "box": {
+          "id": "descmdroute",
+          "maxclass": "newobj",
+          "patching_rect": [
+            1000,
+            1440,
+            435,
+            22
+          ],
+          "text": "route saveset saveserviceorder addsong removesong movesong scan loadservice"
+        }
+      },
+      {
+        "box": {
+          "id": "descmd0",
+          "maxclass": "newobj",
+          "patching_rect": [
+            1000,
+            1470,
+            160,
+            22
+          ],
+          "text": "prepend saveset"
+        }
+      },
+      {
+        "box": {
+          "id": "descmd1",
+          "maxclass": "newobj",
+          "patching_rect": [
+            1000,
+            1496,
+            160,
+            22
+          ],
+          "text": "prepend saveserviceorder"
+        }
+      },
+      {
+        "box": {
+          "id": "descmd2",
+          "maxclass": "newobj",
+          "patching_rect": [
+            1000,
+            1522,
+            160,
+            22
+          ],
+          "text": "prepend addsong"
+        }
+      },
+      {
+        "box": {
+          "id": "descmd3",
+          "maxclass": "newobj",
+          "patching_rect": [
+            1000,
+            1548,
+            160,
+            22
+          ],
+          "text": "prepend removesong"
+        }
+      },
+      {
+        "box": {
+          "id": "descmd4",
+          "maxclass": "newobj",
+          "patching_rect": [
+            1000,
+            1574,
+            160,
+            22
+          ],
+          "text": "prepend movesong"
+        }
+      },
+      {
+        "box": {
+          "id": "descmd5",
+          "maxclass": "newobj",
+          "patching_rect": [
+            1000,
+            1600,
+            160,
+            22
+          ],
+          "text": "prepend scan"
+        }
+      },
+      {
+        "box": {
+          "id": "descmd6",
+          "maxclass": "newobj",
+          "patching_rect": [
+            1000,
+            1626,
+            160,
+            22
+          ],
+          "text": "prepend loadservice"
+        }
       }
     ],
     "lines": [
@@ -1830,6 +2178,438 @@
           ],
           "destination": [
             "previewnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "hostready",
+            0
+          ],
+          "destination": [
+            "designerready",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "designerready",
+            0
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "js",
+            6
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "designer",
+            0
+          ],
+          "destination": [
+            "designerroute",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "designerroute",
+            0
+          ],
+          "destination": [
+            "desroute0",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "desroute0",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "designerroute",
+            3
+          ],
+          "destination": [
+            "desroute3",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "desroute3",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "designerroute",
+            1
+          ],
+          "destination": [
+            "desmsg1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "desmsg1",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "designerroute",
+            2
+          ],
+          "destination": [
+            "desmsg2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "desmsg2",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "metrostart",
+            0
+          ],
+          "destination": [
+            "despulsemetro",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "despulsemetro",
+            0
+          ],
+          "destination": [
+            "despulse",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "despulse",
+            0
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "desrun",
+            0
+          ],
+          "destination": [
+            "desbang",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "desbang",
+            0
+          ],
+          "destination": [
+            "descmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmd",
+            0
+          ],
+          "destination": [
+            "destext",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "destext",
+            0
+          ],
+          "destination": [
+            "desconvert",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "desconvert",
+            0
+          ],
+          "destination": [
+            "destrim",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "destrim",
+            0
+          ],
+          "destination": [
+            "descmdroute",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmdroute",
+            0
+          ],
+          "destination": [
+            "descmd0",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmd0",
+            0
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmdroute",
+            1
+          ],
+          "destination": [
+            "descmd1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmd1",
+            0
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmdroute",
+            2
+          ],
+          "destination": [
+            "descmd2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmd2",
+            0
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmdroute",
+            3
+          ],
+          "destination": [
+            "descmd3",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmd3",
+            0
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmdroute",
+            4
+          ],
+          "destination": [
+            "descmd4",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmd4",
+            0
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmdroute",
+            5
+          ],
+          "destination": [
+            "descmd5",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmd5",
+            0
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmdroute",
+            6
+          ],
+          "destination": [
+            "descmd6",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmd6",
+            0
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmdroute",
+            7
+          ],
+          "destination": [
+            "js",
             0
           ]
         }
