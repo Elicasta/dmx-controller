@@ -12,6 +12,7 @@ export type VisualizerSnapshot = {
   dimensions: StageDimensions;
   elements: StageElement[];
   blackout: boolean;
+  abletonPreview?: Record<string, [number, number, number]>;
 };
 
 type VisualizerQuality = 'fast' | 'quality' | 'high';
@@ -120,6 +121,11 @@ function shade(color: string, factor: number, alpha = 1) {
 }
 
 function fixtureColor(snapshot: VisualizerSnapshot, fixture: PatchedFixture): string {
+  if (snapshot.abletonPreview) {
+    const c = snapshot.abletonPreview[fixture.id] ?? [0,0,0];
+    const peak = Math.max(...c);
+    return peak ? `rgb(${c.map(v => Math.round(v * 255 / peak)).join(',')})` : '#000000';
+  }
   const mode = findMode(fixture);
   const has = (parameter: string) => mode?.channels.some((channel) => channel.parameter === parameter) ?? false;
   const red = has('red') ? readFixtureParameter(snapshot.output, fixture, 'red') : 255;
@@ -135,6 +141,7 @@ function fixtureColor(snapshot: VisualizerSnapshot, fixture: PatchedFixture): st
 
 function fixtureIntensity(snapshot: VisualizerSnapshot, fixture: PatchedFixture): number {
   if (snapshot.blackout) return 0;
+  if (snapshot.abletonPreview) return Math.max(...(snapshot.abletonPreview[fixture.id] ?? [0,0,0])) / 255;
   const mode = findMode(fixture);
   const hasDimmer = mode?.channels.some((channel) => channel.parameter === 'dimmer') ?? false;
   return hasDimmer ? readFixtureParameter(snapshot.output, fixture, 'dimmer') / 255 : 1;
