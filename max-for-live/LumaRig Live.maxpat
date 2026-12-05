@@ -370,8 +370,9 @@
           ],
           "varname": "preset_engine",
           "numinlets": 1,
-          "numoutlets": 5,
+          "numoutlets": 6,
           "outlettype": [
+            "",
             "",
             "",
             "",
@@ -1069,6 +1070,71 @@
             22
           ]
         }
+      },
+      {
+        "box": {
+          "id": "previewlink",
+          "maxclass": "toggle",
+          "patching_rect": [
+            800,
+            870,
+            24,
+            24
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            455,
+            244,
+            24,
+            24
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "previewlinklabel",
+          "maxclass": "comment",
+          "text": "Send to LumaRig",
+          "patching_rect": [
+            830,
+            870,
+            140,
+            22
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            484,
+            244,
+            130,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "previewenable",
+          "maxclass": "newobj",
+          "text": "prepend enable",
+          "patching_rect": [
+            800,
+            910,
+            115,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "previewnode",
+          "maxclass": "newobj",
+          "text": "node.script lumarig-preview-link.js @autostart 1",
+          "patching_rect": [
+            800,
+            950,
+            380,
+            22
+          ]
+        }
       }
     ],
     "lines": [
@@ -1728,6 +1794,42 @@
           ],
           "destination": [
             "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "js",
+            5
+          ],
+          "destination": [
+            "previewnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "previewlink",
+            0
+          ],
+          "destination": [
+            "previewenable",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "previewenable",
+            0
+          ],
+          "destination": [
+            "previewnode",
             0
           ]
         }
