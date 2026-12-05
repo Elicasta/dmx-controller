@@ -12,7 +12,7 @@
       0,
       0,
       1250,
-      1050
+      1500
     ],
     "openinpresentation": 1,
     "default_fontsize": 12,
@@ -28,7 +28,7 @@
             22
           ],
           "fontsize": 14,
-          "text": "LumaRig Live | Layered MIDI Presets",
+          "text": "LumaRig Live | Presets + Sequencer",
           "presentation": 1,
           "presentation_rect": [
             8,
@@ -370,8 +370,9 @@
           ],
           "varname": "preset_engine",
           "numinlets": 1,
-          "numoutlets": 6,
+          "numoutlets": 7,
           "outlettype": [
+            "",
             "",
             "",
             "",
@@ -1135,6 +1136,273 @@
             22
           ]
         }
+      },
+      {
+        "box": {
+          "id": "seqviewer",
+          "maxclass": "jsui",
+          "patching_rect": [
+            20,
+            1100,
+            772,
+            300
+          ],
+          "filename": "lumarig-sequencer.js",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            549,
+            772,
+            285
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "seqinit",
+          "maxclass": "message",
+          "patching_rect": [
+            820,
+            1100,
+            90,
+            22
+          ],
+          "text": "initialized"
+        }
+      },
+      {
+        "box": {
+          "id": "seqprev",
+          "maxclass": "message",
+          "patching_rect": [
+            8,
+            1030,
+            100,
+            22
+          ],
+          "text": "Prev",
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            520,
+            100,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "seqprevcmd",
+          "maxclass": "message",
+          "patching_rect": [
+            8,
+            1065,
+            100,
+            22
+          ],
+          "text": "page -1"
+        }
+      },
+      {
+        "box": {
+          "id": "seqnext",
+          "maxclass": "message",
+          "patching_rect": [
+            65,
+            1030,
+            100,
+            22
+          ],
+          "text": "Next",
+          "presentation": 1,
+          "presentation_rect": [
+            65,
+            520,
+            100,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "seqnextcmd",
+          "maxclass": "message",
+          "patching_rect": [
+            65,
+            1065,
+            100,
+            22
+          ],
+          "text": "page 1"
+        }
+      },
+      {
+        "box": {
+          "id": "seqdelete",
+          "maxclass": "message",
+          "patching_rect": [
+            120,
+            1030,
+            100,
+            22
+          ],
+          "text": "Delete block",
+          "presentation": 1,
+          "presentation_rect": [
+            120,
+            520,
+            100,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "seqdeletecmd",
+          "maxclass": "message",
+          "patching_rect": [
+            120,
+            1065,
+            100,
+            22
+          ],
+          "text": "deleteblock"
+        }
+      },
+      {
+        "box": {
+          "id": "seqclear",
+          "maxclass": "message",
+          "patching_rect": [
+            210,
+            1030,
+            100,
+            22
+          ],
+          "text": "Clear draft",
+          "presentation": 1,
+          "presentation_rect": [
+            210,
+            520,
+            100,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "seqclearcmd",
+          "maxclass": "message",
+          "patching_rect": [
+            210,
+            1065,
+            100,
+            22
+          ],
+          "text": "clearblocks"
+        }
+      },
+      {
+        "box": {
+          "id": "seqwrite",
+          "maxclass": "message",
+          "patching_rect": [
+            310,
+            1030,
+            100,
+            22
+          ],
+          "text": "Write new clip",
+          "presentation": 1,
+          "presentation_rect": [
+            310,
+            520,
+            100,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "seqwritecmd",
+          "maxclass": "message",
+          "patching_rect": [
+            310,
+            1065,
+            100,
+            22
+          ],
+          "text": "writeclip"
+        }
+      },
+      {
+        "box": {
+          "id": "seqbeatslabel",
+          "maxclass": "comment",
+          "patching_rect": [
+            445,
+            1030,
+            80,
+            22
+          ],
+          "text": "Clip beats",
+          "presentation": 1,
+          "presentation_rect": [
+            445,
+            520,
+            80,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "seqbeats",
+          "maxclass": "number",
+          "patching_rect": [
+            530,
+            1030,
+            55,
+            22
+          ],
+          "minimum": 4,
+          "maximum": 256,
+          "presentation": 1,
+          "presentation_rect": [
+            530,
+            520,
+            55,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "seqbeatscmd",
+          "maxclass": "newobj",
+          "patching_rect": [
+            530,
+            1065,
+            120,
+            22
+          ],
+          "text": "prepend clipbeats"
+        }
+      },
+      {
+        "box": {
+          "id": "seqbeatsload",
+          "maxclass": "newobj",
+          "patching_rect": [
+            665,
+            1030,
+            85,
+            22
+          ],
+          "text": "loadmess 32"
+        }
       }
     ],
     "lines": [
@@ -1830,6 +2098,210 @@
           ],
           "destination": [
             "previewnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "js",
+            6
+          ],
+          "destination": [
+            "seqviewer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "hostready",
+            0
+          ],
+          "destination": [
+            "seqinit",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqinit",
+            0
+          ],
+          "destination": [
+            "seqviewer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqprev",
+            0
+          ],
+          "destination": [
+            "seqprevcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqprevcmd",
+            0
+          ],
+          "destination": [
+            "seqviewer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqnext",
+            0
+          ],
+          "destination": [
+            "seqnextcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqnextcmd",
+            0
+          ],
+          "destination": [
+            "seqviewer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqdelete",
+            0
+          ],
+          "destination": [
+            "seqdeletecmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqdeletecmd",
+            0
+          ],
+          "destination": [
+            "seqviewer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqclear",
+            0
+          ],
+          "destination": [
+            "seqclearcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqclearcmd",
+            0
+          ],
+          "destination": [
+            "seqviewer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqwrite",
+            0
+          ],
+          "destination": [
+            "seqwritecmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqwritecmd",
+            0
+          ],
+          "destination": [
+            "seqviewer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqbeatsload",
+            0
+          ],
+          "destination": [
+            "seqbeats",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqbeats",
+            0
+          ],
+          "destination": [
+            "seqbeatscmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqbeatscmd",
+            0
+          ],
+          "destination": [
+            "seqviewer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "seqviewer",
+            0
+          ],
+          "destination": [
+            "print",
             0
           ]
         }
