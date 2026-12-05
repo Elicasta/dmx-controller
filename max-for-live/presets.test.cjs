@@ -1,35 +1,54 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
+function suite(test,assert,source){
 function setup(){
- const events=[];let changes=0;
- const ctx=vm.createContext({outlet:(i,value)=>events.push({i,value}),notifyclients:()=>changes++,arrayfromargs:a=>Array.from(a)});
- vm.runInContext(fs.readFileSync(path.join(__dirname,'lumarig-presets.js'),'utf8'),ctx);
- return {ctx,events,changes:()=>changes,state:()=>JSON.parse(ctx.getvalueof()),triggers:()=>events.filter(e=>e.i===0).map(e=>Array.from(e.value))};
+ let events=[],clock=0,changes=0;
+ const api=new Function("outlet","notifyclients","arrayfromargs","Date","autowatch","inlets","outlets",source+"\nreturn {selectslot:selectslot,save:save,midi:midi,tick:tick,preview:preview,stoppreview:stoppreview,stopall:stopall,playing:playing,master:master,blackout:blackout,fadein:fadein,fadeout:fadeout,speed:speed,tempo:tempo,getvalueof:getvalueof,setvalueof:setvalueof,deletepreset:deletepreset};")((i,v)=>events.push([i,v]),()=>changes++,a=>Array.from(a),{now:()=>clock},0,1,5);
+ return {api,time:t=>clock=t,state:()=>JSON.parse(api.getvalueof()),changes:()=>changes,events:()=>events.filter(e=>e[0]===0).map(e=>e[1]),frame:()=>{api.tick();return JSON.parse(events.filter(e=>e[0]===4).at(-1)[1][1]);}};
 }
-test('starter notes and note-off behavior',()=>{
- const s=setup();s.ctx.midi(36,100);s.ctx.midi(36,0);s.ctx.midi(127,100);
- assert.equal(s.state().presets.length,8);assert.deepEqual(s.triggers(),[['trigger',36,'House Warm','House warm white at 70%']]);
+function rgb(s,g,i=0){return s.frame()[g].lights[i];}
+test("note-on, attack, hold and note-off release",()=>{
+ const s=setup();s.api.selectslot(39);s.api.save("Red | Back row red at 100%");s.api.midi(39,100);
+ s.time(250);assert.equal(rgb(s,2)[0],128);
+ s.time(500);assert.equal(rgb(s,2)[0],255);
+ s.time(600);s.api.midi(39,0);s.api.midi(127,0);s.time(850);assert.equal(rgb(s,2)[0],128);
+ s.time(1100);assert.equal(rgb(s,2)[0],0);
+ assert.deepEqual(s.events().map(e=>e[0]),["trigger","release"]);
 });
-test('add, replace, preview and delete use stable MIDI note',()=>{
- const s=setup();s.ctx.selectslot(44);s.ctx.save('Amber | Back row amber');
- s.ctx.preview();s.ctx.save('Blue | Back row blue');s.ctx.midi(44,100);
- assert.equal(s.state().presets.length,9);assert.equal(s.triggers()[0][0],'preview');assert.equal(s.triggers()[1][2],'Blue');
- s.ctx.deletepreset();s.ctx.midi(44,100);assert.equal(s.triggers().length,2);assert.equal(s.changes(),3);
+test("per-preset attack and release override device defaults",()=>{
+ const s=setup();s.api.selectslot(50);s.api.save("Red | Back row red at 100% | 0 | 1");s.api.fadein(8);s.api.fadeout(8);s.api.midi(50,100);
+ assert.equal(rgb(s,2)[0],255);s.time(100);s.api.midi(50,0);s.time(600);assert.equal(rgb(s,2)[0],128);
+ s.time(1100);assert.equal(rgb(s,2)[0],0);assert.equal(s.state().presets.find(p=>p.note===50).fadeOut,1);
 });
-test('invalid draft and corrupted restore leave bank unchanged',()=>{
- const s=setup(),original=s.ctx.getvalueof();s.ctx.save('No separator');s.ctx.setvalueof('not JSON');
- s.ctx.setvalueof(JSON.stringify({version:1,presets:[{note:128,name:'invalid',command:'all blue'}]}));
- assert.equal(s.ctx.getvalueof(),original);assert.equal(s.changes(),0);
+test("layered preset and independent group isolation",()=>{
+ const s=setup();s.api.selectslot(50);s.api.save("Mix | House red at 100%; Front blue at 100%; Back row green at 100% | 0 | 1");s.api.midi(50,100);
+ assert.deepEqual(rgb(s,0),[255,0,0]);assert.deepEqual(rgb(s,1),[30,100,255]);assert.deepEqual(rgb(s,2),[0,200,80]);assert.deepEqual(rgb(s,3),[0,0,0]);
+ s.api.selectslot(51);s.api.save("Overlay | Back row red at 100% | 0 | 1");s.api.midi(51,100);
+ assert.deepEqual(rgb(s,2),[255,0,0]);s.api.midi(51,0);s.time(500);assert.deepEqual(rgb(s,2),[128,100,40]);s.time(1000);assert.deepEqual(rgb(s,2),[0,200,80]);assert.deepEqual(rgb(s,0),[255,0,0]);
 });
-test('state round trips and restore never triggers a cue',()=>{
- const s=setup();s.ctx.selectslot(127);s.ctx.save('Final | all white');
- const t=setup();t.ctx.setvalueof(s.ctx.getvalueof());assert.deepEqual(t.state(),s.state());assert.equal(t.triggers().length,0);
+test("invalid layer rejects entire preset and retains slot",()=>{
+ const s=setup(),before=s.api.getvalueof();s.api.selectslot(36);s.api.save("Invalid | House white; nonsense");assert.equal(s.api.getvalueof(),before);
+ s.api.save("Invalid | House red front blue");assert.equal(s.api.getvalueof(),before);s.api.save("Invalid | House white | -1 | 1");assert.equal(s.api.getvalueof(),before);
+ s.api.setvalueof("bad JSON");assert.equal(s.api.getvalueof(),before);
 });
-test('all 128 slots and MIDI bounds',()=>{
- const s=setup();for(let n=0;n<128;n++){s.ctx.selectslot(n);s.ctx.save('Cue '+n+' | all white');}
- assert.equal(s.state().presets.length,128);s.ctx.midi(-1,100);s.ctx.midi(128,100);s.ctx.midi(0,0);s.ctx.midi(127,127);
- assert.equal(s.triggers().length,1);assert.equal(s.triggers()[0][1],127);
+test("master, blackout, stop and preview release",()=>{
+ const s=setup();s.api.selectslot(50);s.api.save("Red | House red at 100% | 0 | 1");s.api.preview();assert.equal(rgb(s,0)[0],255);
+ s.api.master(50);assert.equal(rgb(s,0)[0],128);s.api.blackout(1);assert.equal(rgb(s,0)[0],0);s.api.blackout(0);assert.equal(rgb(s,0)[0],128);
+ s.api.stoppreview();s.time(1000);assert.equal(rgb(s,0)[0],0);s.api.midi(50,100);s.api.playing(0);assert.equal(rgb(s,0)[0],0);
 });
+test("rate and speed vary by group",()=>{
+ const s=setup();s.api.selectslot(50);s.api.save("Mixed | House red pulse every beat at 100%; Front red pulse every 2 beats at 100% | 0 | 0");s.api.tempo(120);s.api.midi(50,100);
+ s.time(250);assert.equal(rgb(s,0)[0],0);assert.equal(rgb(s,1)[0],128);s.api.speed(2);s.time(375);assert.equal(rgb(s,0)[0],255);assert.equal(rgb(s,1)[0],0);
+});
+test("short notes release from current brightness, not full",()=>{
+ const s=setup();s.api.selectslot(50);s.api.save("Red | House red at 100% | 1 | 1");s.api.midi(50,100);s.time(200);s.api.midi(50,0);assert.equal(rgb(s,0)[0],51);s.time(700);assert.equal(rgb(s,0)[0],26);
+});
+test("all slots, persistence and delete",()=>{
+ const s=setup();for(let n=0;n<128;n++){s.api.selectslot(n);s.api.save("Cue "+n+" | House white | 0 | 0");}assert.equal(s.state().presets.length,128);
+ const t=setup();t.api.setvalueof(s.api.getvalueof());assert.deepEqual(t.state(),s.state());assert.equal(t.events().length,0);t.api.midi(-1,100);t.api.midi(128,100);t.api.midi(0,0);t.api.midi(127,127);assert.equal(t.events().length,1);
+ t.api.selectslot(127);t.api.deletepreset();assert.equal(t.state().presets.length,127);assert.deepEqual(rgb(t,0),[0,0,0]);
+});
+}
+suite(test,assert,fs.readFileSync(path.join(__dirname,'lumarig-presets.js'),'utf8'));
