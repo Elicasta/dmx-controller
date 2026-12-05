@@ -1,3 +1,4 @@
+mod ableton_preview;
 mod dmx;
 mod midi;
 mod output;
@@ -128,6 +129,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(DmxEngine::new())
+        .manage(ableton_preview::AbletonPreview::new())
         .manage(ArtNetEngine::default())
         .manage(SacnEngine::default())
         .manage(LumaVizDirectEngine::default())
@@ -135,6 +137,7 @@ pub fn run() {
         .manage(MidiEngine::new())
         .manage(updates::UpdateState::default())
         .invoke_handler(tauri::generate_handler![
+            ableton_preview::ableton_preview_frame,
             open_stage_monitor,
             video_export::begin_video_export,
             video_export::append_video_export,
