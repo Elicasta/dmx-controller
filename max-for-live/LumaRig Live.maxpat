@@ -28,7 +28,7 @@
             22
           ],
           "fontsize": 14,
-          "text": "LumaRig Live | MIDI Preset Library",
+          "text": "LumaRig Live | Layered MIDI Presets",
           "presentation": 1,
           "presentation_rect": [
             8,
@@ -89,12 +89,12 @@
             190,
             20
           ],
-          "text": "Name | lighting command",
+          "text": "Name | group effects separated by ; | fade in | fade out",
           "presentation": 1,
           "presentation_rect": [
             8,
             54,
-            270,
+            495,
             18
           ]
         }
