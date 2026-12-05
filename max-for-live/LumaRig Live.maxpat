@@ -1276,7 +1276,7 @@
             900,
             20
           ],
-          "text": "Designer command (saveset Sunday | addsong 3 | movesong 2 1 | removesong 2 | saveserviceorder Sunday)",
+          "text": "Designer command | saveset Sunday | setupmoments | momentclip 4 68 | addsong 3",
           "presentation": 1,
           "presentation_rect": [
             8,
@@ -1390,7 +1390,7 @@
             435,
             22
           ],
-          "text": "route saveset saveserviceorder addsong removesong movesong scan loadservice"
+          "text": "route saveset saveserviceorder addsong removesong movesong scan loadservice setupmoments momentclip"
         }
       },
       {
@@ -1482,6 +1482,32 @@
             22
           ],
           "text": "prepend loadservice"
+        }
+      },
+      {
+        "box": {
+          "id": "momentcmd7",
+          "maxclass": "newobj",
+          "text": "prepend setupmoments",
+          "patching_rect": [
+            1190,
+            1470,
+            150,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "momentcmd8",
+          "maxclass": "newobj",
+          "text": "prepend momentclip",
+          "patching_rect": [
+            1190,
+            1496,
+            150,
+            22
+          ]
         }
       }
     ],
@@ -2606,7 +2632,7 @@
         "patchline": {
           "source": [
             "descmdroute",
-            7
+            9
           ],
           "destination": [
             "js",
@@ -2622,6 +2648,54 @@
           ],
           "destination": [
             "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmdroute",
+            7
+          ],
+          "destination": [
+            "momentcmd7",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "momentcmd7",
+            0
+          ],
+          "destination": [
+            "designer",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "descmdroute",
+            8
+          ],
+          "destination": [
+            "momentcmd8",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "momentcmd8",
+            0
+          ],
+          "destination": [
+            "designer",
             0
           ]
         }
