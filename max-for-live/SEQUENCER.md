@@ -1,0 +1,8 @@
+# Visual sequencer prototype
+
+Open the updated Max patch from this branch. Include lumarig-sequencer.js with the other JS dependencies. The editor receives the current preset bank, including newly saved presets. Rows represent MIDI slots, not individual fixtures. A layered preset is a single row; separate rows can overlap. The prototype uses a quarter-beat snap, 4-beat initial blocks and a 32-beat default clip. Page through slots; click the timeline to add a block, or drag its preset label onto the timeline. Drag the block to move or its right edge to resize; Delete block removes the selection. Changing a preset updates all notes that reference its slot. Removing a preset makes associated blocks invalid until deleted or restored.
+
+To write: stop Live, select an empty Session clip slot on the same top-level MIDI track as this device, and click Write new clip. It refuses occupied slots and clips on other tracks. It creates one native MIDI clip with sustained notes, without touching existing notes or automation. Verify the resulting notes and their playback before use. If Live rejects the note write after creating an empty clip, delete that empty clip manually before retrying. No automatic retries, no overwrite, no real-time recording yet. The sequencer draft itself is not persisted; save the native clip in your Live Set. Existing clips are not read back into the editor yet. The current design uses an inline Max jsui; expanded window layout, per-clip fade editing, live recording and arrangement insertion are planned. Exact Live API behavior and UI gestures require verification in installed Max/Ableton.
+
+## Tests
+`node --test max-for-live/sequencer.test.cjs`. Tests compile blocks to notes, not actual host API calls.
