@@ -1,0 +1,20 @@
+'use strict';
+const max=require('max-api'),dgram=require('node:dgram'),net=require('node:net');
+const {render,usbFrame,artnetFrame,privateIPv4}=require('./dmx-output.cjs');
+let mode='',target='',serial=null,udp=null,lease=null,armed=false,lastFrame=null,lastSeen=0,rigKey='',seq=1,busy=false,epoch=0,known=new Set();
+function status(s){max.outlet('dmxstatus',JSON.stringify({armed,mode,message:s}));}
+function closeLease(){if(lease){lease.close();lease=null;}}
+async function acquire(){await new Promise((resolve,reject)=>{const server=net.createServer(c=>c.destroy());server.once('error',reject);server.listen(47782,'127.0.0.1',()=>{lease=server;resolve();});});}
+function send(frames){if(busy)return;busy=true;const current=epoch;const done=e=>{busy=false;if(e&&current===epoch)disarm('Output error: '+e.message);};if(mode==='usb'){if(!serial||!serial.isOpen){done(Error('USB disconnected'));return;}serial.write(usbFrame(frames.get(1)||Buffer.alloc(512)),done);}else if(mode==='artnet'){if(!udp){done(Error('UDP unavailable'));return;}let remaining=frames.size;if(!remaining){done();return;}let first=null;for(const [u,values] of frames){udp.send(artnetFrame(u,values,seq),6454,target,e=>{first=first||e;if(--remaining===0)done(first);});}seq=seq%255+1;}else done(Error('No output'));}
+function zero(){const frames=new Map([...known].map(u=>[u,Buffer.alloc(512)]));if(mode==='usb'&&serial?.isOpen){try{serial.write(usbFrame(Buffer.alloc(512)),()=>{});}catch{}}else if(mode==='artnet'&&udp){for(const [u,b] of frames)try{udp.send(artnetFrame(u,b,seq),6454,target,()=>{});}catch{}}}
+function disarm(reason){const was=armed;armed=false;epoch++;if(was)zero();closeLease();status(reason);}
+async function disconnect(){disarm('Disarmed');const p=serial;serial=null;if(p?.isOpen)await new Promise(resolve=>p.close(()=>resolve()));if(udp){udp.close();udp=null;}mode='';target='';known.clear();}
+const on=(name,fn)=>max.addHandler(name,async(...args)=>{try{await fn(...args);}catch(e){status(e.message);}});
+on('dmxartnet',async(ip)=>{if(!privateIPv4(ip))throw Error('Use a private IPv4 lighting node');await disconnect();udp=dgram.createSocket('udp4');udp.on('error',e=>disarm(e.message));mode='artnet';target=ip;status('Art-Net configured, DISARMED');});
+on('dmxports',async()=>{let SerialPort;try{({SerialPort}=require('serialport'));}catch{throw Error('USB driver missing: install compatible serialport in Node for Max');}max.outlet('dmxports',JSON.stringify(await SerialPort.list()));});
+on('dmxusb',async(...args)=>{const path=args.join(' ');const {SerialPort}=require('serialport');const devices=await SerialPort.list();if(!devices.some(d=>d.path===path))throw Error('Select an enumerated USB serial port');await disconnect();const p=new SerialPort({path,baudRate:57600,autoOpen:false});await new Promise((resolve,reject)=>p.open(e=>e?reject(e):resolve()));serial=p;mode='usb';p.on('error',e=>disarm(e.message));p.on('close',()=>disarm('USB disconnected'));status('USB Pro configured, DISARMED. Verify model and mode.');});
+on('dmxarm',async(v)=>{if(Number(v)!==1){disarm('Disarmed');return;}if(armed)return;if(!mode||!lastFrame||Date.now()-lastSeen>500)throw Error('Connect output and verify current patched rig');const frames=render(lastFrame);if(mode==='usb'&&(frames.size!==1||!frames.has(1)))throw Error('USB Pro supports universe 1 only in this build');await acquire();if(Date.now()-lastSeen>500){closeLease();throw Error('Stale fixture frame');}known=new Set(frames.keys());rigKey=JSON.stringify(lastFrame.fixtures.map(({rgb,...f})=>f));armed=true;status('ARMED');});
+on('dmxframe',(...args)=>{const frame=JSON.parse(args.join(' '));lastFrame=frame;lastSeen=Date.now();if(!armed)return;try{if(JSON.stringify(frame.fixtures.map(({rgb,...f})=>f))!==rigKey)throw Error('Rig changed; rearm after verifying');const frames=render(frame);send(frames);}catch(e){disarm(e.message);}});
+on('dmxoff',disconnect);
+setInterval(()=>{if(armed&&Date.now()-lastSeen>600)disarm('Frame watchdog expired; output zero requested');},100);
+process.on('SIGTERM',()=>{disarm('Stopped');setTimeout(()=>process.exit(0),50);});
