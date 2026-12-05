@@ -13,13 +13,13 @@ class Scheduler{
  resume(){this.suspended=false;this.reason='';this.sent='';this.pending='';this.generation++;}
  pause(reason='Paused'){this.suspended=true;this.reason=reason;this.generation++;this.pending='';}
  update(sample,program){
-  if(!sample?.playing||!program){this.key='';this.last=null;this.sent='';this.pending='';return null;}
+  if(!sample?.playing||!program){if(this.key)this.generation++;this.key='';this.last=null;this.sent='';this.pending='';return null;}
   const key=sample.key+'|'+program.id;
   if(this.key!==key){this.key=key;this.generation++;this.sent='';this.pending='';}
   this.last=sample.position;
   if(this.suspended)return null;
   const c=desired(program,sample.position+(program.offset||0)*(sample.unit==='beats'?sample.bpm/60:1));
-  if(!c)return null;
+  if(!c){this.sent='';return null;}
   const token=key+'|'+c.id+'|'+c.index;
   if(token===this.sent||token===this.pending)return null;
   return {token,generation:this.generation,kind:'slide',args:[program.presentation,c.index],cue:c};
@@ -28,4 +28,6 @@ class Scheduler{
  ack(job){if(job.generation===this.generation&&this.pending===job.token){this.sent=job.token;this.pending='';}}
  reject(job){if(job.generation===this.generation&&this.pending===job.token)this.pending='';}
 }
-module.exports={normalize,identity,catalog,match,presentation,validate,desired,Scheduler};
+function observed(raw){const x=raw?.presentation_index;return x&&Number.isInteger(x.index)&&x.index>=0&&typeof x.presentation_id?.uuid==='string'?{uuid:x.presentation_id.uuid,index:x.index}:null;}
+function choose(programs,sample){if(!sample?.playing||sample.unit!=='beats')return null;const rows=programs.filter(p=>p.scene===sample.scene&&p.clip===sample.clip);return rows.length===1?rows[0]:null;}
+module.exports={normalize,identity,catalog,match,presentation,validate,desired,observed,choose,Scheduler};
