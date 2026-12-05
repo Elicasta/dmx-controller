@@ -22,7 +22,7 @@ function formatDraft(p){if(!p)return "";return p.name+" | "+p.command+(p.fadeIn!
 
 autowatch = 0;
 inlets = 1;
-outlets = 6;
+outlets = 7;
 function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n));}
 
 
@@ -85,6 +85,7 @@ var bank = starter();
 var selected = 36;
 function status(s){outlet(3,["set",s]);}
 function refresh(){
+  outlet(6,["setbank",JSON.stringify(bank)]);
   var p=lookup(bank,selected);
   outlet(1,["set",formatDraft(p)]);
   var lines=bank.presets.map(function(x){return noteLabel(x.note)+" ["+x.note+"]  "+x.name;});
