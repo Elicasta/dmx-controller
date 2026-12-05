@@ -1,0 +1,10 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'lumarig-sequencer.js'),'utf8');
+const compile=new Function(source.split('autowatch=0;')[0]+'\nreturn compileLightingNotes;')();
+const presets=[{note:36},{note:39}];
+test('different preset rows can overlap and sustain',()=>assert.deepEqual(compile([{note:36,start:0,duration:16},{note:39,start:4,duration:8}],presets,32),[{pitch:36,start_time:0,duration:16,velocity:100,probability:1,mute:0},{pitch:39,start_time:4,duration:8,velocity:100,probability:1,mute:0}]));
+test('touching blocks are valid',()=>assert.equal(compile([{note:36,start:0,duration:4},{note:36,start:4,duration:4}],presets,32).length,2));
+test('same-preset overlap is rejected',()=>assert.throws(()=>compile([{note:36,start:0,duration:4},{note:36,start:3,duration:4}],presets,32),/overlap/i));
+test('removed presets and out-of-bounds blocks are rejected',()=>{assert.throws(()=>compile([{note:99,start:0,duration:4}],presets,32));assert.throws(()=>compile([{note:36,start:30,duration:4}],presets,32));assert.throws(()=>compile([{note:36,start:0,duration:NaN}],presets,32));});
