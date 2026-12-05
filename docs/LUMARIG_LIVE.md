@@ -59,7 +59,7 @@ Preview does not transmit physical DMX. Apply and MIDI playback require output t
 
 ## Clip triggering
 
-Assign MIDI note numbers 0–127 to cue slots in one bank. Use note numbers rather than DAW-specific octave labels. A note-on with nonzero velocity triggers once, note-off does not retrigger. Use short notes at clip start; launch quantization belongs to Live. Clip stop and transport stop behavior are explicit settings (hold look, fade to safe look, or blackout). A transport seek resets effect phase against the supplied beat position; selecting a clip sends its own cue. Do not promise automatic cue reconstruction after arbitrary seeks until a host-position-to-cue mapping is implemented and verified.
+Assign MIDI note numbers 0–127 to cue slots in one bank. A cue may contain up to eight group layers with independent effects and beat periods. Preset-specific attack and release override automatable device fade defaults. Use note numbers rather than DAW-specific octave labels. A note-on with nonzero velocity starts a cue and note-off releases it. Note length controls the hold duration; overlapping notes layer groups. Launch quantization belongs to Live. Clip stop and transport stop behavior are explicit settings (hold look, fade to safe look, or blackout). A transport seek resets effect phase against the supplied beat position; selecting a clip sends its own cue. Do not promise automatic cue reconstruction after arbitrary seeks until a host-position-to-cue mapping is implemented and verified.
 
 Persist cue bank mapping, device configuration and rig identity with the Live Set or an explicitly referenced project; verify round-trip on a real set. Missing or mismatched rig means disarmed, not a fallback to all fixtures.
 
