@@ -28,216 +28,13 @@
             22
           ],
           "fontsize": 14,
-          "text": "LumaRig Live | Layered MIDI Presets",
+          "text": "LumaRig Live | Offline lighting",
           "presentation": 1,
           "presentation_rect": [
             8,
-            3,
-            400,
+            4,
+            470,
             20
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "slotlabel",
-          "maxclass": "comment",
-          "patching_rect": [
-            20,
-            40,
-            125,
-            20
-          ],
-          "text": "MIDI note (0–127)",
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            29,
-            120,
-            20
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "slot",
-          "maxclass": "number",
-          "patching_rect": [
-            160,
-            40,
-            54,
-            22
-          ],
-          "minimum": 0,
-          "maximum": 127,
-          "presentation": 1,
-          "presentation_rect": [
-            132,
-            27,
-            55,
-            22
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "draftlabel",
-          "maxclass": "comment",
-          "patching_rect": [
-            20,
-            75,
-            190,
-            20
-          ],
-          "text": "Name | group effects separated by ; | fade in | fade out",
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            54,
-            495,
-            18
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "draft",
-          "maxclass": "textedit",
-          "patching_rect": [
-            20,
-            100,
-            400,
-            60
-          ],
-          "keymode": 0,
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            74,
-            490,
-            42
-          ],
-          "tabmode": 0,
-          "valuemode": 0
-        }
-      },
-      {
-        "box": {
-          "id": "save",
-          "maxclass": "message",
-          "patching_rect": [
-            20,
-            170,
-            55,
-            22
-          ],
-          "text": "Save",
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            122,
-            55,
-            22
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "prev",
-          "maxclass": "message",
-          "patching_rect": [
-            85,
-            170,
-            65,
-            22
-          ],
-          "text": "Preview",
-          "presentation": 1,
-          "presentation_rect": [
-            75,
-            122,
-            65,
-            22
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "del",
-          "maxclass": "message",
-          "patching_rect": [
-            160,
-            170,
-            80,
-            22
-          ],
-          "text": "Delete slot",
-          "presentation": 1,
-          "presentation_rect": [
-            152,
-            122,
-            85,
-            22
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "banklabel",
-          "maxclass": "comment",
-          "patching_rect": [
-            20,
-            205,
-            240,
-            20
-          ],
-          "text": "Saved presets (MIDI note numbers)",
-          "presentation": 1,
-          "presentation_rect": [
-            510,
-            3,
-            250,
-            20
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "library",
-          "maxclass": "textedit",
-          "patching_rect": [
-            20,
-            230,
-            400,
-            180
-          ],
-          "readonly": 1,
-          "presentation": 1,
-          "presentation_rect": [
-            510,
-            27,
-            270,
-            117
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "state",
-          "maxclass": "message",
-          "patching_rect": [
-            20,
-            420,
-            400,
-            22
-          ],
-          "text": "Dry run only",
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            150,
-            772,
-            22
           ]
         }
       },
@@ -473,7 +270,7 @@
           "presentation": 1,
           "presentation_rect": [
             8,
-            184,
+            31,
             88,
             55
           ]
@@ -522,7 +319,7 @@
           "presentation": 1,
           "presentation_rect": [
             104,
-            184,
+            31,
             88,
             55
           ]
@@ -571,7 +368,7 @@
           "presentation": 1,
           "presentation_rect": [
             200,
-            184,
+            31,
             88,
             55
           ]
@@ -620,7 +417,7 @@
           "presentation": 1,
           "presentation_rect": [
             296,
-            184,
+            31,
             88,
             55
           ]
@@ -670,7 +467,7 @@
           "presentation": 1,
           "presentation_rect": [
             400,
-            184,
+            31,
             80,
             55
           ]
@@ -687,26 +484,6 @@
             22
           ],
           "text": "prepend blackout"
-        }
-      },
-      {
-        "box": {
-          "id": "stoppreview",
-          "maxclass": "message",
-          "patching_rect": [
-            20,
-            600,
-            95,
-            22
-          ],
-          "text": "Stop Preview",
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            244,
-            96,
-            22
-          ]
         }
       },
       {
@@ -735,9 +512,9 @@
           "text": "Clear All",
           "presentation": 1,
           "presentation_rect": [
-            115,
-            244,
-            75,
+            128,
+            103,
+            85,
             22
           ]
         }
@@ -753,28 +530,6 @@
             22
           ],
           "text": "stopall"
-        }
-      },
-      {
-        "box": {
-          "id": "viewer",
-          "maxclass": "jsui",
-          "patching_rect": [
-            20,
-            640,
-            500,
-            220
-          ],
-          "filename": "lumarig-preview.js",
-          "numinlets": 1,
-          "numoutlets": 0,
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            275,
-            772,
-            180
-          ]
         }
       },
       {
@@ -909,26 +664,6 @@
       },
       {
         "box": {
-          "id": "catalogbtn",
-          "maxclass": "message",
-          "patching_rect": [
-            20,
-            870,
-            75,
-            22
-          ],
-          "text": "Load OFL",
-          "presentation": 1,
-          "presentation_rect": [
-            205,
-            244,
-            73,
-            22
-          ]
-        }
-      },
-      {
-        "box": {
           "id": "filedialog",
           "maxclass": "newobj",
           "patching_rect": [
@@ -955,26 +690,6 @@
       },
       {
         "box": {
-          "id": "rigbtn",
-          "maxclass": "message",
-          "patching_rect": [
-            150,
-            870,
-            70,
-            22
-          ],
-          "text": "Show Rig",
-          "presentation": 1,
-          "presentation_rect": [
-            285,
-            244,
-            70,
-            22
-          ]
-        }
-      },
-      {
-        "box": {
           "id": "rigcmd",
           "maxclass": "message",
           "patching_rect": [
@@ -984,26 +699,6 @@
             22
           ],
           "text": "showrig"
-        }
-      },
-      {
-        "box": {
-          "id": "rigimport",
-          "maxclass": "message",
-          "patching_rect": [
-            240,
-            870,
-            75,
-            22
-          ],
-          "text": "Import Rig",
-          "presentation": 1,
-          "presentation_rect": [
-            365,
-            244,
-            80,
-            22
-          ]
         }
       },
       {
@@ -1034,85 +729,6 @@
       },
       {
         "box": {
-          "id": "righelp",
-          "maxclass": "comment",
-          "patching_rect": [
-            20,
-            980,
-            750,
-            22
-          ],
-          "text": "Fixtures: searchfixtures ADJ | patchfixture 0 0 1 1 8 Back Row | unpatch u1a1",
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            464,
-            772,
-            20
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "rigentry",
-          "maxclass": "message",
-          "patching_rect": [
-            420,
-            870,
-            365,
-            22
-          ],
-          "text": "searchfixtures ADJ",
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            488,
-            772,
-            22
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "previewlink",
-          "maxclass": "toggle",
-          "patching_rect": [
-            800,
-            870,
-            24,
-            24
-          ],
-          "presentation": 1,
-          "presentation_rect": [
-            455,
-            244,
-            24,
-            24
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "previewlinklabel",
-          "maxclass": "comment",
-          "text": "Send to LumaRig",
-          "patching_rect": [
-            830,
-            870,
-            140,
-            22
-          ],
-          "presentation": 1,
-          "presentation_rect": [
-            484,
-            244,
-            130,
-            22
-          ]
-        }
-      },
-      {
-        "box": {
           "id": "previewenable",
           "maxclass": "newobj",
           "text": "prepend enable",
@@ -1134,31 +750,6 @@
             950,
             380,
             22
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "designer",
-          "maxclass": "jsui",
-          "patching_rect": [
-            20,
-            1080,
-            880,
-            410
-          ],
-          "filename": "lumarig-designer.js",
-          "numinlets": 1,
-          "numoutlets": 1,
-          "outlettype": [
-            ""
-          ],
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            520,
-            880,
-            410
           ]
         }
       },
@@ -1264,68 +855,6 @@
             22
           ],
           "text": "pulse"
-        }
-      },
-      {
-        "box": {
-          "id": "descmdlabel",
-          "maxclass": "comment",
-          "patching_rect": [
-            20,
-            1510,
-            900,
-            20
-          ],
-          "text": "Designer command | saveset Sunday | setupmoments | momentclip 4 68 | addsong 3",
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            938,
-            880,
-            20
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "descmd",
-          "maxclass": "textedit",
-          "patching_rect": [
-            20,
-            1535,
-            790,
-            30
-          ],
-          "keymode": 0,
-          "tabmode": 0,
-          "valuemode": 0,
-          "presentation": 1,
-          "presentation_rect": [
-            8,
-            962,
-            790,
-            30
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "desrun",
-          "maxclass": "message",
-          "patching_rect": [
-            820,
-            1535,
-            55,
-            22
-          ],
-          "text": "Run",
-          "presentation": 1,
-          "presentation_rect": [
-            808,
-            966,
-            60,
-            22
-          ]
         }
       },
       {
@@ -1509,6 +1038,1524 @@
             22
           ]
         }
+      },
+      {
+        "box": {
+          "id": "designerwindow",
+          "maxclass": "newobj",
+          "text": "p LumaRig Designer",
+          "patching_rect": [
+            20,
+            1080,
+            180,
+            22
+          ],
+          "numinlets": 19,
+          "numoutlets": 14,
+          "outlettype": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "patcher": {
+            "fileversion": 1,
+            "appversion": {
+              "major": 8,
+              "minor": 6,
+              "revision": 0,
+              "architecture": "x64",
+              "modernui": 1
+            },
+            "rect": [
+              80,
+              70,
+              920,
+              890
+            ],
+            "openinpresentation": 1,
+            "default_fontsize": 12,
+            "boxes": [
+              {
+                "box": {
+                  "id": "slotlabel",
+                  "maxclass": "comment",
+                  "patching_rect": [
+                    8,
+                    480,
+                    120,
+                    20
+                  ],
+                  "text": "MIDI note (0–127)",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    480,
+                    120,
+                    20
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "slot",
+                  "maxclass": "number",
+                  "patching_rect": [
+                    132,
+                    480,
+                    55,
+                    22
+                  ],
+                  "minimum": 0,
+                  "maximum": 127,
+                  "presentation": 1,
+                  "presentation_rect": [
+                    132,
+                    480,
+                    55,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "draftlabel",
+                  "maxclass": "comment",
+                  "patching_rect": [
+                    8,
+                    507,
+                    495,
+                    18
+                  ],
+                  "text": "Name | group effects separated by ; | fade in | fade out",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    507,
+                    495,
+                    18
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "draft",
+                  "maxclass": "textedit",
+                  "patching_rect": [
+                    8,
+                    527,
+                    490,
+                    42
+                  ],
+                  "keymode": 0,
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    527,
+                    490,
+                    42
+                  ],
+                  "tabmode": 0,
+                  "valuemode": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "save",
+                  "maxclass": "message",
+                  "patching_rect": [
+                    8,
+                    575,
+                    55,
+                    22
+                  ],
+                  "text": "Save",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    575,
+                    55,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "prev",
+                  "maxclass": "message",
+                  "patching_rect": [
+                    75,
+                    575,
+                    65,
+                    22
+                  ],
+                  "text": "Preview",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    75,
+                    575,
+                    65,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "del",
+                  "maxclass": "message",
+                  "patching_rect": [
+                    152,
+                    575,
+                    85,
+                    22
+                  ],
+                  "text": "Delete slot",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    152,
+                    575,
+                    85,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "banklabel",
+                  "maxclass": "comment",
+                  "patching_rect": [
+                    510,
+                    480,
+                    250,
+                    20
+                  ],
+                  "text": "Saved presets (MIDI note numbers)",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    510,
+                    480,
+                    250,
+                    20
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "library",
+                  "maxclass": "textedit",
+                  "patching_rect": [
+                    510,
+                    505,
+                    370,
+                    92
+                  ],
+                  "readonly": 1,
+                  "presentation": 1,
+                  "presentation_rect": [
+                    510,
+                    505,
+                    370,
+                    92
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "state",
+                  "maxclass": "message",
+                  "patching_rect": [
+                    8,
+                    604,
+                    872,
+                    22
+                  ],
+                  "text": "Dry run only",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    604,
+                    872,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "stoppreview",
+                  "maxclass": "message",
+                  "patching_rect": [
+                    8,
+                    632,
+                    96,
+                    22
+                  ],
+                  "text": "Stop Preview",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    632,
+                    96,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "viewer",
+                  "maxclass": "jsui",
+                  "patching_rect": [
+                    8,
+                    660,
+                    872,
+                    140
+                  ],
+                  "filename": "lumarig-preview.js",
+                  "numinlets": 1,
+                  "numoutlets": 0,
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    660,
+                    872,
+                    140
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "catalogbtn",
+                  "maxclass": "message",
+                  "patching_rect": [
+                    110,
+                    632,
+                    73,
+                    22
+                  ],
+                  "text": "Load OFL",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    110,
+                    632,
+                    73,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "rigbtn",
+                  "maxclass": "message",
+                  "patching_rect": [
+                    190,
+                    632,
+                    70,
+                    22
+                  ],
+                  "text": "Show Rig",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    190,
+                    632,
+                    70,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "rigimport",
+                  "maxclass": "message",
+                  "patching_rect": [
+                    267,
+                    632,
+                    80,
+                    22
+                  ],
+                  "text": "Import Rig",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    267,
+                    632,
+                    80,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "righelp",
+                  "maxclass": "comment",
+                  "patching_rect": [
+                    8,
+                    805,
+                    872,
+                    20
+                  ],
+                  "text": "Fixtures: searchfixtures ADJ | patchfixture 0 0 1 1 8 Back Row | unpatch u1a1",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    805,
+                    872,
+                    20
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "rigentry",
+                  "maxclass": "message",
+                  "patching_rect": [
+                    8,
+                    829,
+                    872,
+                    22
+                  ],
+                  "text": "searchfixtures ADJ",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    829,
+                    872,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "previewlink",
+                  "maxclass": "toggle",
+                  "patching_rect": [
+                    355,
+                    631,
+                    24,
+                    24
+                  ],
+                  "presentation": 1,
+                  "presentation_rect": [
+                    355,
+                    631,
+                    24,
+                    24
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "previewlinklabel",
+                  "maxclass": "comment",
+                  "text": "Send to LumaRig",
+                  "patching_rect": [
+                    384,
+                    632,
+                    130,
+                    22
+                  ],
+                  "presentation": 1,
+                  "presentation_rect": [
+                    384,
+                    632,
+                    130,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "designer",
+                  "maxclass": "jsui",
+                  "patching_rect": [
+                    8,
+                    8,
+                    880,
+                    410
+                  ],
+                  "filename": "lumarig-designer.js",
+                  "numinlets": 1,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ],
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    8,
+                    880,
+                    410
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "descmdlabel",
+                  "maxclass": "comment",
+                  "patching_rect": [
+                    8,
+                    420,
+                    880,
+                    20
+                  ],
+                  "text": "Designer command | saveset Sunday | setupmoments | momentclip 4 68 | addsong 3",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    420,
+                    880,
+                    20
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "descmd",
+                  "maxclass": "textedit",
+                  "patching_rect": [
+                    8,
+                    442,
+                    790,
+                    30
+                  ],
+                  "keymode": 0,
+                  "tabmode": 0,
+                  "valuemode": 0,
+                  "presentation": 1,
+                  "presentation_rect": [
+                    8,
+                    442,
+                    790,
+                    30
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "desrun",
+                  "maxclass": "message",
+                  "patching_rect": [
+                    808,
+                    446,
+                    60,
+                    22
+                  ],
+                  "text": "Run",
+                  "presentation": 1,
+                  "presentation_rect": [
+                    808,
+                    446,
+                    60,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "output1",
+                  "maxclass": "outlet",
+                  "index": 1,
+                  "patching_rect": [
+                    10,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "output2",
+                  "maxclass": "outlet",
+                  "index": 2,
+                  "patching_rect": [
+                    42,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "input1",
+                  "maxclass": "inlet",
+                  "index": 1,
+                  "patching_rect": [
+                    10,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "output3",
+                  "maxclass": "outlet",
+                  "index": 3,
+                  "patching_rect": [
+                    74,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "output4",
+                  "maxclass": "outlet",
+                  "index": 4,
+                  "patching_rect": [
+                    106,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "output5",
+                  "maxclass": "outlet",
+                  "index": 5,
+                  "patching_rect": [
+                    138,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "input2",
+                  "maxclass": "inlet",
+                  "index": 2,
+                  "patching_rect": [
+                    42,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input3",
+                  "maxclass": "inlet",
+                  "index": 3,
+                  "patching_rect": [
+                    74,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input4",
+                  "maxclass": "inlet",
+                  "index": 4,
+                  "patching_rect": [
+                    106,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input5",
+                  "maxclass": "inlet",
+                  "index": 5,
+                  "patching_rect": [
+                    138,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "output6",
+                  "maxclass": "outlet",
+                  "index": 6,
+                  "patching_rect": [
+                    170,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "input6",
+                  "maxclass": "inlet",
+                  "index": 6,
+                  "patching_rect": [
+                    170,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "output7",
+                  "maxclass": "outlet",
+                  "index": 7,
+                  "patching_rect": [
+                    202,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "output8",
+                  "maxclass": "outlet",
+                  "index": 8,
+                  "patching_rect": [
+                    234,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "output9",
+                  "maxclass": "outlet",
+                  "index": 9,
+                  "patching_rect": [
+                    266,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "output10",
+                  "maxclass": "outlet",
+                  "index": 10,
+                  "patching_rect": [
+                    298,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "output11",
+                  "maxclass": "outlet",
+                  "index": 11,
+                  "patching_rect": [
+                    330,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "input7",
+                  "maxclass": "inlet",
+                  "index": 7,
+                  "patching_rect": [
+                    202,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input8",
+                  "maxclass": "inlet",
+                  "index": 8,
+                  "patching_rect": [
+                    234,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "output12",
+                  "maxclass": "outlet",
+                  "index": 12,
+                  "patching_rect": [
+                    362,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "input9",
+                  "maxclass": "inlet",
+                  "index": 9,
+                  "patching_rect": [
+                    266,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "output13",
+                  "maxclass": "outlet",
+                  "index": 13,
+                  "patching_rect": [
+                    394,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "input10",
+                  "maxclass": "inlet",
+                  "index": 10,
+                  "patching_rect": [
+                    298,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "output14",
+                  "maxclass": "outlet",
+                  "index": 14,
+                  "patching_rect": [
+                    426,
+                    930,
+                    25,
+                    25
+                  ],
+                  "numinlets": 1,
+                  "numoutlets": 0
+                }
+              },
+              {
+                "box": {
+                  "id": "input11",
+                  "maxclass": "inlet",
+                  "index": 11,
+                  "patching_rect": [
+                    330,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input12",
+                  "maxclass": "inlet",
+                  "index": 12,
+                  "patching_rect": [
+                    362,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input13",
+                  "maxclass": "inlet",
+                  "index": 13,
+                  "patching_rect": [
+                    394,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input14",
+                  "maxclass": "inlet",
+                  "index": 14,
+                  "patching_rect": [
+                    426,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input15",
+                  "maxclass": "inlet",
+                  "index": 15,
+                  "patching_rect": [
+                    458,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input16",
+                  "maxclass": "inlet",
+                  "index": 16,
+                  "patching_rect": [
+                    490,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input17",
+                  "maxclass": "inlet",
+                  "index": 17,
+                  "patching_rect": [
+                    522,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input18",
+                  "maxclass": "inlet",
+                  "index": 18,
+                  "patching_rect": [
+                    554,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "input19",
+                  "maxclass": "inlet",
+                  "index": 19,
+                  "patching_rect": [
+                    586,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
+              }
+            ],
+            "lines": [
+              {
+                "patchline": {
+                  "source": [
+                    "slot",
+                    0
+                  ],
+                  "destination": [
+                    "output1",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "save",
+                    0
+                  ],
+                  "destination": [
+                    "output2",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input1",
+                    0
+                  ],
+                  "destination": [
+                    "draft",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "draft",
+                    0
+                  ],
+                  "destination": [
+                    "output3",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "prev",
+                    0
+                  ],
+                  "destination": [
+                    "output4",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "del",
+                    0
+                  ],
+                  "destination": [
+                    "output5",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input2",
+                    0
+                  ],
+                  "destination": [
+                    "draft",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input3",
+                    0
+                  ],
+                  "destination": [
+                    "library",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input4",
+                    0
+                  ],
+                  "destination": [
+                    "state",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input5",
+                    0
+                  ],
+                  "destination": [
+                    "slot",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "stoppreview",
+                    0
+                  ],
+                  "destination": [
+                    "output6",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input6",
+                    0
+                  ],
+                  "destination": [
+                    "viewer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "catalogbtn",
+                    0
+                  ],
+                  "destination": [
+                    "output7",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "rigbtn",
+                    0
+                  ],
+                  "destination": [
+                    "output8",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "rigimport",
+                    0
+                  ],
+                  "destination": [
+                    "output9",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "rigentry",
+                    0
+                  ],
+                  "destination": [
+                    "output10",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "previewlink",
+                    0
+                  ],
+                  "destination": [
+                    "output11",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input7",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input8",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "designer",
+                    0
+                  ],
+                  "destination": [
+                    "output12",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input9",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "desrun",
+                    0
+                  ],
+                  "destination": [
+                    "output13",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input10",
+                    0
+                  ],
+                  "destination": [
+                    "descmd",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "descmd",
+                    0
+                  ],
+                  "destination": [
+                    "output14",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input11",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input12",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input13",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input14",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input15",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input16",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input17",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input18",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "input19",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "box": {
+          "id": "open_designer",
+          "maxclass": "message",
+          "text": "Open Designer",
+          "patching_rect": [
+            20,
+            1040,
+            110,
+            22
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            103,
+            112,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "open_msg",
+          "maxclass": "message",
+          "text": "open",
+          "patching_rect": [
+            150,
+            1040,
+            45,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "open_control",
+          "maxclass": "newobj",
+          "text": "pcontrol",
+          "patching_rect": [
+            205,
+            1040,
+            65,
+            22
+          ]
+        }
       }
     ],
     "lines": [
@@ -1563,7 +2610,7 @@
       {
         "patchline": {
           "source": [
-            "slot",
+            "designerwindow",
             0
           ],
           "destination": [
@@ -1587,8 +2634,8 @@
       {
         "patchline": {
           "source": [
-            "save",
-            0
+            "designerwindow",
+            1
           ],
           "destination": [
             "bang",
@@ -1603,7 +2650,7 @@
             0
           ],
           "destination": [
-            "draft",
+            "designerwindow",
             0
           ]
         }
@@ -1611,8 +2658,8 @@
       {
         "patchline": {
           "source": [
-            "draft",
-            0
+            "designerwindow",
+            2
           ],
           "destination": [
             "route",
@@ -1647,8 +2694,8 @@
       {
         "patchline": {
           "source": [
-            "prev",
-            0
+            "designerwindow",
+            3
           ],
           "destination": [
             "prevcmd",
@@ -1671,8 +2718,8 @@
       {
         "patchline": {
           "source": [
-            "del",
-            0
+            "designerwindow",
+            4
           ],
           "destination": [
             "delcmd",
@@ -1711,8 +2758,8 @@
             1
           ],
           "destination": [
-            "draft",
-            0
+            "designerwindow",
+            1
           ]
         }
       },
@@ -1723,8 +2770,8 @@
             2
           ],
           "destination": [
-            "library",
-            0
+            "designerwindow",
+            2
           ]
         }
       },
@@ -1735,8 +2782,8 @@
             3
           ],
           "destination": [
-            "state",
-            0
+            "designerwindow",
+            3
           ]
         }
       },
@@ -1747,8 +2794,8 @@
             0
           ],
           "destination": [
-            "slot",
-            0
+            "designerwindow",
+            4
           ]
         }
       },
@@ -1875,8 +2922,8 @@
       {
         "patchline": {
           "source": [
-            "stoppreview",
-            0
+            "designerwindow",
+            5
           ],
           "destination": [
             "stopprevcmd",
@@ -1927,8 +2974,8 @@
             4
           ],
           "destination": [
-            "viewer",
-            0
+            "designerwindow",
+            5
           ]
         }
       },
@@ -2067,8 +3114,8 @@
       {
         "patchline": {
           "source": [
-            "catalogbtn",
-            0
+            "designerwindow",
+            6
           ],
           "destination": [
             "filedialog",
@@ -2103,8 +3150,8 @@
       {
         "patchline": {
           "source": [
-            "rigbtn",
-            0
+            "designerwindow",
+            7
           ],
           "destination": [
             "rigcmd",
@@ -2127,8 +3174,8 @@
       {
         "patchline": {
           "source": [
-            "rigimport",
-            0
+            "designerwindow",
+            8
           ],
           "destination": [
             "rigdialog",
@@ -2163,8 +3210,8 @@
       {
         "patchline": {
           "source": [
-            "rigentry",
-            0
+            "designerwindow",
+            9
           ],
           "destination": [
             "js",
@@ -2187,8 +3234,8 @@
       {
         "patchline": {
           "source": [
-            "previewlink",
-            0
+            "designerwindow",
+            10
           ],
           "destination": [
             "previewenable",
@@ -2227,8 +3274,8 @@
             0
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            6
           ]
         }
       },
@@ -2239,16 +3286,16 @@
             6
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            7
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "designer",
-            0
+            "designerwindow",
+            11
           ],
           "destination": [
             "designerroute",
@@ -2383,16 +3430,16 @@
             0
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            8
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "desrun",
-            0
+            "designerwindow",
+            12
           ],
           "destination": [
             "desbang",
@@ -2407,16 +3454,16 @@
             0
           ],
           "destination": [
-            "descmd",
-            0
+            "designerwindow",
+            9
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "descmd",
-            0
+            "designerwindow",
+            13
           ],
           "destination": [
             "destext",
@@ -2479,8 +3526,8 @@
             0
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            10
           ]
         }
       },
@@ -2503,8 +3550,8 @@
             0
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            11
           ]
         }
       },
@@ -2527,8 +3574,8 @@
             0
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            12
           ]
         }
       },
@@ -2551,8 +3598,8 @@
             0
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            13
           ]
         }
       },
@@ -2575,8 +3622,8 @@
             0
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            14
           ]
         }
       },
@@ -2599,8 +3646,8 @@
             0
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            15
           ]
         }
       },
@@ -2623,8 +3670,8 @@
             0
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            16
           ]
         }
       },
@@ -2671,8 +3718,8 @@
             0
           ],
           "destination": [
-            "designer",
-            0
+            "designerwindow",
+            17
           ]
         }
       },
@@ -2695,7 +3742,43 @@
             0
           ],
           "destination": [
-            "designer",
+            "designerwindow",
+            18
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "open_designer",
+            0
+          ],
+          "destination": [
+            "open_msg",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "open_msg",
+            0
+          ],
+          "destination": [
+            "open_control",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "open_control",
+            0
+          ],
+          "destination": [
+            "designerwindow",
             0
           ]
         }
