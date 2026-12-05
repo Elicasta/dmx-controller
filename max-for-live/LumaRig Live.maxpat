@@ -11,8 +11,8 @@
     "rect": [
       0,
       0,
-      1200,
-      900
+      1250,
+      1050
     ],
     "openinpresentation": 1,
     "default_fontsize": 12,
@@ -904,6 +904,171 @@
           ],
           "text": "prepend playing"
         }
+      },
+      {
+        "box": {
+          "id": "catalogbtn",
+          "maxclass": "message",
+          "patching_rect": [
+            20,
+            870,
+            75,
+            22
+          ],
+          "text": "Load OFL",
+          "presentation": 1,
+          "presentation_rect": [
+            205,
+            244,
+            73,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "filedialog",
+          "maxclass": "newobj",
+          "patching_rect": [
+            20,
+            905,
+            100,
+            22
+          ],
+          "text": "opendialog JSON"
+        }
+      },
+      {
+        "box": {
+          "id": "loadcatalogcmd",
+          "maxclass": "newobj",
+          "patching_rect": [
+            20,
+            940,
+            135,
+            22
+          ],
+          "text": "prepend loadcatalog"
+        }
+      },
+      {
+        "box": {
+          "id": "rigbtn",
+          "maxclass": "message",
+          "patching_rect": [
+            150,
+            870,
+            70,
+            22
+          ],
+          "text": "Show Rig",
+          "presentation": 1,
+          "presentation_rect": [
+            285,
+            244,
+            70,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "rigcmd",
+          "maxclass": "message",
+          "patching_rect": [
+            150,
+            905,
+            65,
+            22
+          ],
+          "text": "showrig"
+        }
+      },
+      {
+        "box": {
+          "id": "rigimport",
+          "maxclass": "message",
+          "patching_rect": [
+            240,
+            870,
+            75,
+            22
+          ],
+          "text": "Import Rig",
+          "presentation": 1,
+          "presentation_rect": [
+            365,
+            244,
+            80,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "rigdialog",
+          "maxclass": "newobj",
+          "patching_rect": [
+            240,
+            905,
+            100,
+            22
+          ],
+          "text": "opendialog JSON"
+        }
+      },
+      {
+        "box": {
+          "id": "rigimportcmd",
+          "maxclass": "newobj",
+          "patching_rect": [
+            240,
+            940,
+            130,
+            22
+          ],
+          "text": "prepend importrig"
+        }
+      },
+      {
+        "box": {
+          "id": "righelp",
+          "maxclass": "comment",
+          "patching_rect": [
+            20,
+            980,
+            750,
+            22
+          ],
+          "text": "Fixtures: searchfixtures ADJ | patchfixture 0 0 1 1 8 Back Row | unpatch u1a1",
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            464,
+            772,
+            20
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "rigentry",
+          "maxclass": "message",
+          "patching_rect": [
+            420,
+            870,
+            365,
+            22
+          ],
+          "text": "searchfixtures ADJ",
+          "presentation": 1,
+          "presentation_rect": [
+            8,
+            488,
+            772,
+            22
+          ]
+        }
       }
     ],
     "lines": [
@@ -1451,6 +1616,114 @@
         "patchline": {
           "source": [
             "hostplayingcmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "catalogbtn",
+            0
+          ],
+          "destination": [
+            "filedialog",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "filedialog",
+            0
+          ],
+          "destination": [
+            "loadcatalogcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "loadcatalogcmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "rigbtn",
+            0
+          ],
+          "destination": [
+            "rigcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "rigcmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "rigimport",
+            0
+          ],
+          "destination": [
+            "rigdialog",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "rigdialog",
+            0
+          ],
+          "destination": [
+            "rigimportcmd",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "rigimportcmd",
+            0
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "rigentry",
             0
           ],
           "destination": [
