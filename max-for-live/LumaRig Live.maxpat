@@ -12,7 +12,7 @@
       0,
       0,
       1480,
-      1690
+      1840
     ],
     "openinpresentation": 1,
     "default_fontsize": 12,
@@ -167,8 +167,9 @@
           ],
           "varname": "preset_engine",
           "numinlets": 1,
-          "numoutlets": 7,
+          "numoutlets": 8,
           "outlettype": [
+            "",
             "",
             "",
             "",
@@ -1050,7 +1051,7 @@
             180,
             22
           ],
-          "numinlets": 19,
+          "numinlets": 20,
           "numoutlets": 14,
           "outlettype": [
             "",
@@ -2108,6 +2109,24 @@
                     ""
                   ]
                 }
+              },
+              {
+                "box": {
+                  "id": "production_feedback",
+                  "maxclass": "inlet",
+                  "index": 20,
+                  "patching_rect": [
+                    620,
+                    880,
+                    25,
+                    25
+                  ],
+                  "numinlets": 0,
+                  "numoutlets": 1,
+                  "outlettype": [
+                    ""
+                  ]
+                }
               }
             ],
             "lines": [
@@ -2506,6 +2525,18 @@
                     0
                   ]
                 }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "production_feedback",
+                    0
+                  ],
+                  "destination": [
+                    "designer",
+                    0
+                  ]
+                }
               }
             ]
           }
@@ -2553,6 +2584,188 @@
             205,
             1040,
             65,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "production_route",
+          "maxclass": "newobj",
+          "text": "route ppconnect ppdisable pparm ppread pptrigger ppmode dmxartnet dmxports dmxusb dmxarm dmxoff",
+          "patching_rect": [
+            20,
+            1720,
+            900,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "ppnode",
+          "maxclass": "newobj",
+          "text": "node.script lumarig-propresenter.js @autostart 1",
+          "patching_rect": [
+            20,
+            1790,
+            355,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "dmxnode",
+          "maxclass": "newobj",
+          "text": "node.script lumarig-dmx-output.js @autostart 1",
+          "patching_rect": [
+            400,
+            1790,
+            355,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod0",
+          "maxclass": "newobj",
+          "text": "prepend ppconnect",
+          "patching_rect": [
+            20,
+            1750,
+            78,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod1",
+          "maxclass": "newobj",
+          "text": "prepend ppdisable",
+          "patching_rect": [
+            100,
+            1750,
+            78,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod2",
+          "maxclass": "newobj",
+          "text": "prepend pparm",
+          "patching_rect": [
+            180,
+            1750,
+            78,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod3",
+          "maxclass": "newobj",
+          "text": "prepend ppread",
+          "patching_rect": [
+            260,
+            1750,
+            78,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod4",
+          "maxclass": "newobj",
+          "text": "prepend pptrigger",
+          "patching_rect": [
+            340,
+            1750,
+            78,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod5",
+          "maxclass": "newobj",
+          "text": "prepend ppmode",
+          "patching_rect": [
+            420,
+            1750,
+            78,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod6",
+          "maxclass": "newobj",
+          "text": "prepend dmxartnet",
+          "patching_rect": [
+            500,
+            1750,
+            78,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod7",
+          "maxclass": "newobj",
+          "text": "prepend dmxports",
+          "patching_rect": [
+            580,
+            1750,
+            78,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod8",
+          "maxclass": "newobj",
+          "text": "prepend dmxusb",
+          "patching_rect": [
+            660,
+            1750,
+            78,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod9",
+          "maxclass": "newobj",
+          "text": "prepend dmxarm",
+          "patching_rect": [
+            740,
+            1750,
+            78,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod10",
+          "maxclass": "newobj",
+          "text": "prepend dmxoff",
+          "patching_rect": [
+            820,
+            1750,
+            78,
             22
           ]
         }
@@ -3682,7 +3895,7 @@
             9
           ],
           "destination": [
-            "js",
+            "production_route",
             0
           ]
         }
@@ -3694,7 +3907,7 @@
             4
           ],
           "destination": [
-            "js",
+            "production_route",
             0
           ]
         }
@@ -3780,6 +3993,318 @@
           "destination": [
             "designerwindow",
             0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "js",
+            7
+          ],
+          "destination": [
+            "dmxnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            0
+          ],
+          "destination": [
+            "prod0",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod0",
+            0
+          ],
+          "destination": [
+            "ppnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            1
+          ],
+          "destination": [
+            "prod1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod1",
+            0
+          ],
+          "destination": [
+            "ppnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            2
+          ],
+          "destination": [
+            "prod2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod2",
+            0
+          ],
+          "destination": [
+            "ppnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            3
+          ],
+          "destination": [
+            "prod3",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod3",
+            0
+          ],
+          "destination": [
+            "ppnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            4
+          ],
+          "destination": [
+            "prod4",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod4",
+            0
+          ],
+          "destination": [
+            "ppnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            5
+          ],
+          "destination": [
+            "prod5",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod5",
+            0
+          ],
+          "destination": [
+            "ppnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            6
+          ],
+          "destination": [
+            "prod6",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod6",
+            0
+          ],
+          "destination": [
+            "dmxnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            7
+          ],
+          "destination": [
+            "prod7",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod7",
+            0
+          ],
+          "destination": [
+            "dmxnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            8
+          ],
+          "destination": [
+            "prod8",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod8",
+            0
+          ],
+          "destination": [
+            "dmxnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            9
+          ],
+          "destination": [
+            "prod9",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod9",
+            0
+          ],
+          "destination": [
+            "dmxnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            10
+          ],
+          "destination": [
+            "prod10",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod10",
+            0
+          ],
+          "destination": [
+            "dmxnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            11
+          ],
+          "destination": [
+            "js",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "ppnode",
+            0
+          ],
+          "destination": [
+            "designerwindow",
+            19
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "dmxnode",
+            0
+          ],
+          "destination": [
+            "designerwindow",
+            19
           ]
         }
       }
