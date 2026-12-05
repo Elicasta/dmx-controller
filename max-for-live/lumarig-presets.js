@@ -32,8 +32,8 @@ function parseLook(command){
  var palette={"warm white":[255,216,160],"deep blue":[20,70,255],"white":[255,255,255],"red":[255,0,0],"blue":[30,100,255],"purple":[145,65,255],"amber":[255,145,30],"gold":[255,190,45],"green":[0,200,80],"pink":[255,70,150]};
  var colors=[],match,rx=/warm white|deep blue|white|red|blue|purple|amber|gold|green|pink/g;while((match=rx.exec(s)))colors.push(palette[match[0]]);
  var black=/\bblackout\b/.test(s);if(/\b(except|strobe|pan|tilt|gobo|zoom|uv)\b/.test(s)||!targets.length||(!black&&!colors.length))return null;
- var m=s.match(/(\d+(?:\.\d+)?)\s*%/);if(m&&Number(m[1])>100)return null;
- if(!black&&colors.length>1&&!/\balternate\b/.test(s))return null;return {targets:targets,colors:black?[[0,0,0]]:colors,level:black?0:m?Number(m[1])/100:0.7,fx:black?"static":/\balternate\b/.test(s)&&colors.length>1?"alternate":/\bchase\b/.test(s)?"chase":/\b(pulse|flash|flashing)\b/.test(s)?"pulse":"static",reverse:/right to left/.test(s),black:black};
+ var m=s.match(/(\d+(?:\.\d+)?)\s*%/);if(m&&Number(m[1])>100)return null;var rate=s.match(/every\s+(\d+(?:\.\d+)?)\s+beats?/);var period=rate?Number(rate[1]):/every half beat/.test(s)?0.5:1;if(period<0.5||period>64)return null;
+ if(!black&&colors.length>1&&!/\balternate\b/.test(s))return null;return {targets:targets,colors:black?[[0,0,0]]:colors,level:black?0:m?Number(m[1])/100:0.7,fx:black?"static":/\balternate\b/.test(s)&&colors.length>1?"alternate":/\bchase\b/.test(s)?"chase":/\b(pulse|flash|flashing)\b/.test(s)?"pulse":"static",reverse:/right to left/.test(s),periodBeats:period,black:black};
 }
 
 function parseLayers(command){var parts=command.split(";");if(parts.length>8)return null;var out=[];for(var i=0;i<parts.length;i++){var look=parseLook(parts[i].trim());if(!look)return null;out.push(look);}return out;}
@@ -51,7 +51,7 @@ function gateOff(p,n,t,preview){advance(p,t);p.voices.forEach(function(v){if(v.n
 
 function allOff(p,t,immediate){advance(p,t);if(immediate)p.voices=[];else p.voices.forEach(function(v){releaseVoice(v,t,(v.releaseOverride===undefined?p.release:v.releaseOverride)*1000);});}
 
-function renderFrame(p,t){advance(p,t);var groups=["house","front","back row","stage left","stage right"],out=[];for(var g=0;g<groups.length;g++){var lights=[];for(var i=0;i<8;i++){var rgb=[0,0,0];for(var j=0;j<p.voices.length;j++){var v=p.voices[j],l=null;for(var z=0;z<v.looks.length;z++){if(v.looks[z].targets.indexOf(groups[g])>=0)l=v.looks[z];}if(!l)continue;var a=envelope(v,t),phase=Math.max(0,p.phase-v.phase),idx=l.reverse?7-i:i,fx=1,col=l.colors[0];if(l.fx==="pulse")fx=(Math.cos(phase*Math.PI*2)+1)/2;if(l.fx==="chase")fx=Math.floor(phase)%8===idx?1:0.08;if(l.fx==="alternate")col=l.colors[(Math.floor(phase)+idx)%l.colors.length];for(var k=0;k<3;k++)rgb[k]=rgb[k]*(1-a)+col[k]*l.level*fx*a;}lights.push(rgb.map(function(c){return Math.round(clamp(c*p.master*(p.blackout?0:1),0,255));}));}out.push({name:groups[g],lights:lights});}return out;}
+function renderFrame(p,t){advance(p,t);var groups=["house","front","back row","stage left","stage right"],out=[];for(var g=0;g<groups.length;g++){var lights=[];for(var i=0;i<8;i++){var rgb=[0,0,0];for(var j=0;j<p.voices.length;j++){var v=p.voices[j],l=null;for(var z=0;z<v.looks.length;z++){if(v.looks[z].targets.indexOf(groups[g])>=0)l=v.looks[z];}if(!l)continue;var a=envelope(v,t),phase=Math.max(0,p.phase-v.phase)/l.periodBeats,idx=l.reverse?7-i:i,fx=1,col=l.colors[0];if(l.fx==="pulse")fx=(Math.cos(phase*Math.PI*2)+1)/2;if(l.fx==="chase")fx=Math.floor(phase)%8===idx?1:0.08;if(l.fx==="alternate")col=l.colors[(Math.floor(phase)+idx)%l.colors.length];for(var k=0;k<3;k++)rgb[k]=rgb[k]*(1-a)+col[k]*l.level*fx*a;}lights.push(rgb.map(function(c){return Math.round(clamp(c*p.master*(p.blackout?0:1),0,255));}));}out.push({name:groups[g],lights:lights});}return out;}
 var playback = newPlayback();
 var bank = starter();
 var selected = 36;
