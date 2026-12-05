@@ -1,0 +1,11 @@
+{
+  "name": "lumarig-live-runtime",
+  "version": "0.6.0",
+  "private": true,
+  "optionalDependencies": {
+    "serialport": "12.0.0"
+  },
+  "scripts": {
+    "test": "node --test *.test.cjs"
+  }
+}
