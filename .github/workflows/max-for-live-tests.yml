@@ -1,0 +1,17 @@
+name: Max for Live playback tests
+on:
+  pull_request:
+  push:
+    branches: [integration/lumarig-live-visualizer, main]
+jobs:
+  max-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test max-for-live/presets.test.cjs
+      - run: node --check max-for-live/lumarig-preview-link.js
+      - run: node --check max-for-live/lumarig-preview.js
+      - run: node -e "JSON.parse(require('node:fs').readFileSync('max-for-live/LumaRig Live.maxpat','utf8'))"
