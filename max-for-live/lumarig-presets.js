@@ -22,7 +22,7 @@ function formatDraft(p){if(!p)return "";return p.name+" | "+p.command+(p.fadeIn!
 
 autowatch = 0;
 inlets = 1;
-outlets = 5;
+outlets = 6;
 function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n));}
 
 
@@ -97,7 +97,8 @@ function save(){try{var p=parseDraft(selected,arrayfromargs(arguments).join(" ")
 function deletepreset(){gateOff(playback,selected,now(),false);gateOff(playback,selected,now(),true);bank=remove(bank,selected);notifyclients();refresh();status("Cleared "+noteLabel(selected));}
 function emitPreset(kind,p){outlet(0,[kind,p.note,p.name,p.command]);}
 function now(){return Date.now();}
-function tick(){outlet(4,["frame",JSON.stringify(renderFrame(playback,now()))]);}
+function previewPacket(p,frame){var fixtures=[],rows={};frame.forEach(function(row){rows[row.name]=row.lights.slice();});p.rig.forEach(function(f){var rgb=rows[f.group]&&rows[f.group].shift();if(rgb)fixtures.push({universe:f.universe,address:f.address,footprint:f.channels.length,rgb:rgb});});return {version:1,fixtures:fixtures};}
+function tick(){var frame=renderFrame(playback,now());outlet(4,["frame",JSON.stringify(frame)]);if(playback.rig.length)outlet(5,["previewpacket",JSON.stringify(previewPacket(playback,frame))]);}
 function midi(n,v){if(!validNote(n)||!validNote(v))return;var p=lookup(bank,n),t=now();if(v===0){var active=playback.voices.some(function(x){return x.note===n&&!x.preview&&x.off===null;});gateOff(playback,n,t,false);if(active)outlet(0,["release",n]);return;}if(!p)return;if(!gateOn(playback,p,t,false)){status("Preview unsupported: "+p.name);return;}emitPreset("trigger",p);status("Playing "+noteLabel(n)+" · "+p.name+" (offline)");}
 function preview(){var p=lookup(bank,selected);if(!p){status("Empty slot");return;}var t=now();playback.voices.forEach(function(v){if(v.preview)releaseVoice(v,t,(v.releaseOverride===undefined?playback.release:v.releaseOverride)*1000);});if(!gateOn(playback,p,t,true)){status("Unsupported preview command");return;}emitPreset("preview",p);status("Auditioning "+p.name+" · use Stop Preview");}
 function stoppreview(){var t=now();playback.voices.forEach(function(v){if(v.preview)releaseVoice(v,t,(v.releaseOverride===undefined?playback.release:v.releaseOverride)*1000);});}
