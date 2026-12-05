@@ -1167,9 +1167,8 @@ test('Timeline track height resizes vertically and persists',async({page})=>{
   await seed(page);await page.goto('/');await page.getByRole('button',{name:'SHOW',exact:true}).click();await page.getByRole('button',{name:'Timeline',exact:true}).click();
   const slider=page.getByLabel('Timeline track height');
   await expect(slider).toHaveValue('80');
-  await slider.evaluate((element)=>{
-    const input=element as HTMLInputElement;input.value='120';input.dispatchEvent(new Event('input',{bubbles:true}));
-  });
+  await slider.fill('120');
+  await expect(slider).toHaveValue('120');
   await expect(page.locator('.timeline-lane').first()).toHaveCSS('height','120px');
   await page.getByRole('button',{name:'Compact',exact:true}).click();
   await expect(slider).toHaveValue('48');
