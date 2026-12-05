@@ -19,6 +19,7 @@ import SongBank from './components/SongBank';
 import { buildSong, songsForShow, renameSong, storeSongMedia, readSongMedia, type SongRecord } from './lib/song-bank';
 import ResizableWorkspace from './components/ResizableWorkspace';
 import DraggablePanelDeck from './components/DraggablePanelDeck';
+import { matchAbletonPreview, type AbletonPreviewFrame } from './core/ableton-preview';
 import StageMonitor, { openStageWindow, useStagePublisher } from './components/StageMonitor';
 import Visualizer3D from './components/Visualizer3D';
 import { StageMediaSurface, requestStageVideoInputs, type StageVideoInputOption } from './components/StageMediaSurface';
@@ -940,6 +941,22 @@ export default function App() {
   const [stageVideoInputs, setStageVideoInputs] = useState<StageVideoInputOption[]>([]);
   const [stageVideoInputError, setStageVideoInputError] = useState('');
   const [stageMonitorOpen,setStageMonitorOpen]=useState(false);
+  const [abletonPreviewEnabled,setAbletonPreviewEnabled]=useState(false);
+  const [abletonPreviewFrame,setAbletonPreviewFrame]=useState<AbletonPreviewFrame|null>(null);
+  useEffect(()=>{
+    if(!abletonPreviewEnabled){setAbletonPreviewFrame(null);return;}
+    let closed=false,busy=false;
+    const poll=async()=>{
+      if(closed||busy)return;
+      busy=true;
+      try{const next=await invoke<AbletonPreviewFrame|null>('ableton_preview_frame');if(!closed)setAbletonPreviewFrame(next);}
+      catch{if(!closed)setAbletonPreviewFrame(null);}
+      finally{busy=false;}
+    };
+    const timer=window.setInterval(()=>void poll(),50);
+    void poll();
+    return ()=>{closed=true;window.clearInterval(timer);};
+  },[abletonPreviewEnabled]);
   const [midiMapOpen,setMidiMapOpen]=useState(false);
   const [timelineShowId,setTimelineShowId]=useState('');
   const [activeSongId, setActiveSongId] = useState(() => { try { return localStorage.getItem('lumarig-active-song:' + showFile.name) ?? ''; } catch { return ''; } });
@@ -1035,7 +1052,8 @@ export default function App() {
   const selectedStagePosition = selectedStageElement
     ? stageElementPosition(selectedStageElement, stageSettings.dimensions)
     : { x: 0, y: 0, z: 0 };
-  const stageSnapshot=useMemo(()=>({patch,output:outputUniverse,dimensions:stageSettings.dimensions,elements:stageElements,blackout:dmxStatus.blackout}),[patch,outputUniverse,stageSettings.dimensions,stageElements,dmxStatus.blackout]);
+  const abletonPreviewColors=useMemo(()=>abletonPreviewEnabled?matchAbletonPreview(abletonPreviewFrame,patch):undefined,[abletonPreviewEnabled,abletonPreviewFrame,patch]);
+  const stageSnapshot=useMemo(()=>({patch,output:outputUniverse,dimensions:stageSettings.dimensions,elements:stageElements,blackout:dmxStatus.blackout,abletonPreview:abletonPreviewColors}),[patch,outputUniverse,stageSettings.dimensions,stageElements,dmxStatus.blackout,abletonPreviewColors]);
   useStagePublisher(stageSnapshot);
   const midiControls = useMemo(() => [...buildControlRegistry(patch),...FX_RECIPES.map(recipe=>({id:'recipe:'+recipe.id,label:recipe.name,group:'FX recipes',type:'button' as const,commandPath:'effect.start',supportsPressRelease:false}))], [patch]);
   const midiControlGroups = useMemo(() => {
@@ -5067,7 +5085,7 @@ export default function App() {
 
       {midiMapOpen&&<div className="midi-map-modal" role="dialog" aria-modal="true" aria-label="MIDI mapping"><button className="modal-scrim" aria-label="Close MIDI mapping" onClick={()=>setMidiMapOpen(false)}/><div className="midi-map-dialog"><button onClick={()=>setMidiMapOpen(false)}>Close MIDI Map</button><section className="console-panel midi-mapping-console"><header><div><span>MIDI ASSIGNER</span><h2>Map controls</h2></div><b>{midiMappings.length} mappings</b></header><div className="midi-add-row"><select value={newMidiTarget} onChange={(event) => setNewMidiTarget(event.target.value)}>{midiControlGroups.map(([group, controls]) => <optgroup key={group} label={group}>{controls.map((control) => <option key={control.id} value={control.id}>{control.label}</option>)}</optgroup>)}</select><button className="console-primary" onClick={() => beginMidiAssignment()}>Add + Learn</button></div><div className="midi-map-list">{midiMappings.map((mapping) => { const control = midiControls.find((item) => item.id === mapping.target); const learning = midiLearnMappingId === mapping.id; return <div className={`midi-map-row ${learning ? 'is-learning' : ''}`} key={mapping.id}><strong>{control?.label ?? 'Unavailable'}</strong><span>{learning ? 'Move or press a control…' : midiBindingLabel(mapping)}</span><button onClick={() => setMidiLearnMappingId(learning ? null : mapping.id)}>{learning ? 'Cancel' : 'Learn'}</button><button onClick={() => removeMidiAssignment(mapping.id)}>Remove</button></div>; })}</div></section></div></div>}
       {stageMonitorOpen&&<StageMonitor floating snapshot={stageSnapshot} onClose={()=>setStageMonitorOpen(false)}/>}
-      <div className="workspace-utility-bar"><button onClick={()=>setStageMonitorOpen(v=>!v)}>Visualizer</button><button onClick={()=>setMidiMapOpen(true)}>MIDI Map</button></div>
+      <div className="workspace-utility-bar"><button onClick={()=>setStageMonitorOpen(v=>!v)}>Visualizer</button><button aria-pressed={abletonPreviewEnabled} onClick={()=>setAbletonPreviewEnabled(v=>!v)}>{abletonPreviewEnabled?(abletonPreviewFrame?'Ableton preview · '+Object.keys(abletonPreviewColors??{}).length+'/'+patch.length+' matched':'Ableton preview · waiting'):'Follow Ableton preview'}</button><button onClick={()=>setMidiMapOpen(true)}>MIDI Map</button></div>
       <footer className="console-footer console-status-strip">
         <div className="status-connections">
           <button className={dmxStatus.connected ? 'healthy' : ''} onClick={() => { setWorkspace('build'); setSetupView('settings'); }}><i />DMX <b>{dmxStatus.connected ? 'ONLINE' : 'VIRTUAL'}</b></button>
