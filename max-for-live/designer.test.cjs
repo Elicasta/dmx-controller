@@ -1,8 +1,10 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'lumarig-designer.js'),'utf8');
-const a=new Function("mgraphics","autowatch","inlets","outlets",source+"\nreturn {plan:plan,parseNotes:parseNotes,fingerprint:fingerprint};")({init(){}},0,1,1);
+const a=new Function("mgraphics","autowatch","inlets","outlets","Dict",source+"\nreturn {plan:plan,parseNotes:parseNotes,fingerprint:fingerprint,send:send};")({init(){}},0,1,1,class MockDict { setparse(key,value){this[key]=JSON.parse(value)} get(key){return this[key]} });
 const n={note_id:1,pitch:36,start_time:0,duration:1,velocity:74,probability:.8};
 test('move, resize and add preserve identity and note properties',()=>{const p=a.plan([n],[{...n,start_time:1,duration:2},{pitch:39,start_time:0,duration:4}],[36,39],0,8);assert.equal(p.changes[0].velocity,74);assert.equal(p.changes[0].probability,.8);assert.equal(p.changes[0].note_id,1);assert.equal(p.adds.length,1);assert.equal(p.deletes.length,0);});
 test('same preset overlaps, out-of-range blocks and deleting unmapped notes are rejected',()=>{assert.throws(()=>a.plan([],[{pitch:36,start_time:0,duration:2},{pitch:36,start_time:1,duration:2}],[36],0,8),/overlap/);assert.throws(()=>a.plan([],[{pitch:36,start_time:7,duration:2}],[36],0,8),/bounds|exceeds/);assert.throws(()=>a.plan([n],[],[39],0,8),/Unmapped/);});
 test('unmapped notes are preserved when unchanged and explicit mapped deletion is supported',()=>{assert.deepEqual(a.plan([n],[n],[39],0,8),{adds:[],changes:[],deletes:[]});assert.deepEqual(a.plan([n],[],[36],0,8).deletes,[1]);});
 test('notes payload and external modification fingerprint',()=>{assert.deepEqual(a.parseNotes(JSON.stringify({notes:[n]})),[n]);assert.notEqual(a.fingerprint([n]),a.fingerprint([{...n,start_time:2}]));});
+
+test('MIDI write constructs the expected Max dictionary wrapper',()=>{const calls=[];a.send({call:(...args)=>calls.push(args)},'add_new_notes',[{pitch:36,start_time:0,duration:4}]);assert.deepEqual(calls,[['add_new_notes',{notes:[{pitch:36,start_time:0,duration:4}]}]]);a.send({call:()=>{throw Error('unexpected write')}},'add_new_notes',[]);});
