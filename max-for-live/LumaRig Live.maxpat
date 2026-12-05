@@ -1187,7 +1187,7 @@
           "presentation_rect": [
             8,
             520,
-            100,
+            48,
             22
           ]
         }
@@ -1218,9 +1218,9 @@
           "text": "Next",
           "presentation": 1,
           "presentation_rect": [
-            65,
+            62,
             520,
-            100,
+            48,
             22
           ]
         }
@@ -1251,9 +1251,9 @@
           "text": "Delete block",
           "presentation": 1,
           "presentation_rect": [
-            120,
+            116,
             520,
-            100,
+            88,
             22
           ]
         }
@@ -1286,7 +1286,7 @@
           "presentation_rect": [
             210,
             520,
-            100,
+            86,
             22
           ]
         }
@@ -1317,9 +1317,9 @@
           "text": "Write new clip",
           "presentation": 1,
           "presentation_rect": [
-            310,
+            302,
             520,
-            100,
+            120,
             22
           ]
         }
