@@ -2986,3 +2986,25 @@ body,#root { min-width:0; width:100%; overflow:hidden; }
   .visualizer-workspace-layout.tools-open{grid-template-columns:minmax(0,1fr) 260px}
   .timeline-workspace .timeline-edit-layout{grid-template-columns:180px minmax(0,1fr)}
 }
+
+/* Timeline editing containment: controls must never cover the ruler or lanes.
+   Keep a usable editor even when the toolbar wraps or the inspector grows. */
+.show-bar-timeline .timeline-toolbar { position:relative; top:auto; z-index:auto; scroll-margin:0; }
+.show-bar-timeline .timeline-scroll { scroll-behavior:auto; scroll-padding:0; }
+.show-bar-timeline .timeline-lane,.show-bar-timeline .bar-ruler,.show-bar-timeline .clip-resize { scroll-margin:0; }
+.timeline-workspace > .show-bar-timeline {
+  grid-template-rows: auto auto minmax(360px,1fr);
+  overflow:auto; scroll-padding:0;
+}
+.timeline-workspace .timeline-edit-layout { height:100%; min-height:360px; overflow:hidden; grid-template-columns:var(--workspace-columns); grid-template-rows:auto minmax(0,1fr); }
+.timeline-workspace .timeline-edit-layout > .workspace-panel-tools { grid-column:1/-1; }
+.timeline-workspace .timeline-edit-layout > .timeline-cue-library { min-height:0; height:auto; }
+.timeline-workspace .timeline-edit-layout > .timeline-arranger { height:auto; min-height:0; min-width:0; overflow:hidden; }
+.timeline-workspace .timeline-scroll { flex:1 1 220px; min-height:220px; overflow:auto; }
+.timeline-workspace .timeline-inspector { position:relative; z-index:auto; max-height:145px; overflow:auto; flex:0 1 auto; }
+.timeline-workspace .timeline-arranger > .creator-hint { flex:0 0 auto; }
+.timeline-workspace .timeline-edit-layout.panels-stacked { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(70px,115px) minmax(360px,1fr); min-height:500px; }
+.timeline-workspace .timeline-edit-layout.panels-stacked > .timeline-arranger { min-height:360px; }
+.timeline-workspace > .show-bar-timeline:has(.timeline-edit-layout.panels-stacked) { grid-template-rows:auto auto minmax(500px,1fr); }
+.timeline-workspace .timeline-edit-layout.left-collapsed > .timeline-cue-library { display:none; }
+.timeline-workspace .timeline-edit-layout.left-collapsed { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
