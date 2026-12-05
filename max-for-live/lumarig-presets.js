@@ -56,7 +56,7 @@ function findcatalog(q){q=norm(q);return catalog.map(function(f,i){return {f:f,i
 function wizardsearch(){outlet(6,["catalogresults",JSON.stringify(findcatalog(arrayfromargs(arguments).join(" ")))]);}
 function newpreset(){try{var text=arrayfromargs(arguments).join(" "),n=-1;for(var i=0;i<128;i++)if(!lookup(bank,i)){n=i;break;}if(n<0)throw Error("Preset bank full");var p=parseDraft(n,text);if(!parseLayers(p.command,groupsFor(playback)))throw Error("Unsupported preset targets or effects");bank=put(bank,p);selected=n;notifyclients();refresh();}catch(e){status(e.message);}}
 
-function designerstate(){outlet(6,["state",JSON.stringify({presets:bank.presets,groups:groupsFor(playback),fixtures:playback.rig.map(function(f){return {id:f.id,model:f.model,group:f.group,universe:f.universe,address:f.address};}),catalogCount:catalog.length,services:services})]);}
+function designerstate(){outlet(6,["state",JSON.stringify({presets:bank.presets,groups:groupsFor(playback),fixtures:playback.rig.map(function(f){return {id:f.id,model:f.model,group:f.group,universe:f.universe,address:f.address};}),catalogCount:catalog.length,services:services,ppPrograms:ppPrograms})]);}
 function designerpad(n,v){if(!validNote(n)||!validNote(v))return;var p=lookup(bank,n),t=now();if(v===0){gateOff(playback,n,t,true);return;}if(p&&!gateOn(playback,p,t,true))status("Preset targets unavailable in this rig");}
 function fixturesFor(p,g){return p.rig.filter(function(f){return f.group===g;});}
 function previewColor(rgb,f){if(!f)return rgb;var caps=f.channels.map(function(c){return c.parameter;});if(caps.indexOf("red")>=0&&caps.indexOf("green")>=0&&caps.indexOf("blue")>=0)return rgb;if(caps.indexOf("white")>=0||caps.indexOf("dimmer")>=0){var v=Math.round(Math.max.apply(Math,rgb));return [v,v,v];}return [0,0,0];}
@@ -100,6 +100,19 @@ function renderFrame(p,t){advance(p,t);var groups=groupsFor(p),out=[];for(var g=
 var playback = newPlayback();
 var bank = starter();
 var services=[];
+var ppPrograms=[];
+function validatePPPrograms(raw){
+ if(!Array.isArray(raw)||raw.length>128||JSON.stringify(raw).length>1500000)throw Error("Invalid or oversized lyrics library");
+ var ids=Object.create(null);
+ return raw.map(function(p){
+  if(!p||typeof p.id!=="string"||!p.id||p.id.length>400||ids[p.id]||typeof p.scene!=="string"||!p.scene.trim()||p.scene.length>160||typeof p.clip!=="string"||!p.clip||p.clip.length>160||typeof p.presentation!=="string"||! /^[A-Za-z0-9_-]{1,128}$/.test(p.presentation)||typeof p.signature!=="string"||p.signature.length>150000||!Array.isArray(p.cues)||p.cues.length>1000||!isFinite(p.offset)||typeof p.offset!=="number"||Math.abs(p.offset)>2||p.unit!=="beats")throw Error("Invalid lyric program");
+  ids[p.id]=true;var cueIds=Object.create(null);
+  var cues=p.cues.map(function(c){if(!c||typeof c.id!=="string"||!c.id||c.id.length>80||cueIds[c.id]||typeof c.at!=="number"||!isFinite(c.at)||c.at<0||c.at>100000||!integer(c.index,0,2000)||typeof c.fingerprint!=="string"||c.fingerprint.length>20000)throw Error("Invalid lyric cue");cueIds[c.id]=true;return {id:c.id,at:c.at,index:c.index,fingerprint:c.fingerprint,enabled:c.enabled!==false};});
+  cues.sort(function(a,b){return a.at-b.at;});return {id:p.id,scene:p.scene,clip:p.clip,presentation:p.presentation,signature:p.signature,offset:p.offset,unit:"beats",cues:cues};
+ });
+}
+function saveppprogram(json){try{var p=JSON.parse(json);ppPrograms=validatePPPrograms(ppPrograms.filter(function(x){return x.id!==p.id;}).concat([p]));notifyclients();designerstate();status("Saved lyric sequence: "+p.scene);}catch(e){status(e.message);}}
+
 var selected = 36;
 // A service moment is a separate, held preview voice, not a long MIDI note.
 var momentNote=-1,momentSeen=0;
@@ -151,5 +164,5 @@ function speed(v){if(typeof v==="number"&&isFinite(v)){advance(playback,now());p
 function tempo(v){if(typeof v==="number"&&isFinite(v)){advance(playback,now());playback.bpm=clamp(v,20,999);}}
 function blackout(v){playback.blackout=!!v;tick();}
 
-function getvalueof(){return JSON.stringify({version:1,presets:bank.presets,rig:playback.rig,groups:playback.groups,services:services});}
-function setvalueof(){var args=arrayfromargs(arguments);try{var raw=JSON.parse(args.join(" ")),next=validateBank(raw),nextRig=validateRig(raw.rig||[]),nextGroups=raw.groups==null?null:validateGroups(raw.groups);if(nextGroups&&nextRig.some(function(f){return nextGroups.indexOf(f.group)<0;}))throw Error("Rig references missing group");var nextServices=validateServices(raw.services||[]);bank=next;services=nextServices;releasemoment(now(),true);allOff(playback,now(),true);playback.rig=nextRig;playback.groups=nextGroups;refresh();}catch(e){status("Bank restore rejected: "+e.message);}}
+function getvalueof(){return JSON.stringify({version:1,presets:bank.presets,rig:playback.rig,groups:playback.groups,services:services,ppPrograms:ppPrograms});}
+function setvalueof(){var args=arrayfromargs(arguments);try{var raw=JSON.parse(args.join(" ")),next=validateBank(raw),nextRig=validateRig(raw.rig||[]),nextGroups=raw.groups==null?null:validateGroups(raw.groups);if(nextGroups&&nextRig.some(function(f){return nextGroups.indexOf(f.group)<0;}))throw Error("Rig references missing group");var nextServices=validateServices(raw.services||[]),nextPP=validatePPPrograms(raw.ppPrograms||[]);bank=next;services=nextServices;ppPrograms=nextPP;releasemoment(now(),true);allOff(playback,now(),true);playback.rig=nextRig;playback.groups=nextGroups;refresh();}catch(e){status("Bank restore rejected: "+e.message);}}
