@@ -12,7 +12,7 @@
       0,
       0,
       1480,
-      1940
+      2000
     ],
     "openinpresentation": 1,
     "default_fontsize": 12,
@@ -2622,7 +2622,7 @@
         "box": {
           "id": "production_route",
           "maxclass": "newobj",
-          "text": "route ppconnect ppdisable pparm ppread pptrigger ppmode dmxartnet dmxports dmxusb dmxarm dmxoff ppprograms ppvalidate pppause ppresume ppframe ppbrowse pppresentation ppmatch ppref ppmap ppoffset ppsave",
+          "text": "route ppconnect ppdisable pparm ppread pptrigger ppmode dmxartnet dmxports dmxusb dmxarm dmxoff ppprograms ppvalidate pppause ppresume ppframe ppbrowse pppresentation ppmatch ppref ppmap ppoffset ppsave dmxanymascan dmxanyma",
           "patching_rect": [
             20,
             1720,
@@ -2952,6 +2952,32 @@
             970,
             1870,
             175,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod23",
+          "maxclass": "message",
+          "text": "dmxanymascan",
+          "patching_rect": [
+            20,
+            1950,
+            165,
+            22
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "prod24",
+          "maxclass": "newobj",
+          "text": "prepend dmxanyma",
+          "patching_rect": [
+            200,
+            1950,
+            165,
             22
           ]
         }
@@ -4462,7 +4488,7 @@
         "patchline": {
           "source": [
             "production_route",
-            23
+            25
           ],
           "destination": [
             "js",
@@ -4779,6 +4805,54 @@
           "destination": [
             "designerwindow",
             20
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            23
+          ],
+          "destination": [
+            "prod23",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod23",
+            0
+          ],
+          "destination": [
+            "dmxnode",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "production_route",
+            24
+          ],
+          "destination": [
+            "prod24",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "prod24",
+            0
+          ],
+          "destination": [
+            "dmxnode",
+            0
           ]
         }
       }
