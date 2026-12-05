@@ -45,7 +45,7 @@ Build the desktop branch `integration/lumarig-live-visualizer`. Patch the same f
 
 ## Designer, groups and service rundown (development)
 
-Keep `lumarig-designer.js` alongside the other Max source files. The Designer is embedded below the preview; this source patch is not a packaged `.amxd`. Open it in Max for Live on a dedicated lighting MIDI track, not inside a Rack.
+Keep `lumarig-designer.js` alongside the other Max source files. Click Open Designer on the compact device to open the separate Designer window; this source patch is not a packaged `.amxd`. Open it in Max for Live on a dedicated lighting MIDI track, not inside a Rack.
 
 ### Timeline
 
@@ -53,7 +53,7 @@ Select the lighting MIDI clip in Live, click Load Clip, and use the bank dropdow
 
 ### Setup wizard
 
-1. Catalog: use Load OFL above the Designer and select the generated catalog; run `wizardsearch ADJ` (or another manufacturer/model) in Designer command. Select a model result.
+1. Catalog: use Load OFL below the Designer and select the generated catalog; run `wizardsearch ADJ` (or another manufacturer/model) in Designer command. Select a model result.
 2. Groups: use `addgroup Choir` to create a new group, select a group, and use Remove selected to remove an unused group. The engine rejects deletion while fixtures or named presets refer to it. Existing starter slots can be filled without overwriting any existing preset; 37 starters use notes 36–72. Add a custom preset with `newpreset Name | House warm white at 50% | 1 | 2` or edit a specific slot in the existing preset editor.
 3. Patch: choose mode/group, adjust universe/address/quantity, then Add fixtures. Verify exact channel mode before any physical use. Address collisions and footprint overflow reject the entire batch. Use `movefixture u1a1 Choir` or `unpatch u1a1` in Designer command. Advanced manual `patchfixture` commands remain available.
 4. Review the fixture list and use the offline preview. A desktop follow link remains preview-only. No hardware output is armed or sent.
@@ -71,3 +71,9 @@ Run `node --test max-for-live/*.test.cjs`. Host smoke-test: reopen Live Set; che
 In Session View, name scenes Pre-Service, Welcome, Announcements, Offering, Preaching, Altar Call, Prayer, Scripture, Baptism, Communion, Testimony, Dismissal or House Lights (Spanish aliases also supported). Scan Live Set suggests a preset for recognized names. With transport stopped, click Link moments or run `setupmoments` to create a looping, empty MIDI marker clip only in empty lighting-track slots for recognized scenes with an available default preset. Existing clips are preserved. To choose any existing preset explicitly, use `momentclip SCENE_NUMBER MIDI_NOTE` (one-based scene number). For example, `momentclip 4 68`. Marker names use `LR Moment [68]`; the name refers to the preset slot, not scene position. Do not edit marker clips in the note editor; edit the linked preset instead.
 
 While the marker clip actually plays on the lighting track, Designer refreshes a held preview look every 250 ms. It does not retrigger the fade at clip loop boundaries. Switching to a song clip releases the moment normally; stopping transport clears it immediately; loss of the heartbeat clears the active held look after one second. Launch all service scenes with an appropriate lighting clip or an enabled stop button on the lighting track. Keep the marker's looping enabled and do not add notes to it. If the preset slot is deleted or targets are missing, the held look is not recalled. Recognition is based on exact normalized labels, optionally a numbered prefix or separated subtitle, not audio analysis. Scan/setup is explicit and never launches scenes or overwrites existing clips. These looks are virtual/preview-only until physical output is implemented. Real Live host testing remains necessary.
+
+## Start programming today (offline developer preview)
+
+On macOS, clone or download the Designer branch. Keep the Max patch and its JavaScript dependencies together. Open Ableton, make a dedicated Lighting MIDI track with no instrument or external MIDI routing, insert a blank Max MIDI Effect, and click Edit. In Max, add the max-for-live source folder to File Preferences (search path). Open LumaRig Live.maxpat, unlock it, select all patch objects in Patching mode, and copy them into the empty device (remove the default patch objects first). Enable Open in Presentation in the device's Patcher Inspector. Save As LumaRig Live.amxd in your User Library. Open Designer from the compact device. The full setup panel is in that window. This requires Max/Live on the Mac; copying and saving in the host has not yet been smoke-tested.
+
+Before programming a real service, save a duplicate of the Live Set. Make an empty 4-bar MIDI clip on Lighting and load it in Designer. Drag House Warm onto its row, resize, write MIDI with Live stopped, then play and verify the native notes and demo preview. Test note-off and stop, save/reopen the duplicate and check the preset bank. Only then add actual song clips and Link moments. If the editor cannot write, inspect the Max Console and use ordinary MIDI notes temporarily; the playback device uses the same preset slots. Use the actual song's length in beats, not a guessed duration. Do not connect physical DMX for this preview.
