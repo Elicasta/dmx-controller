@@ -4,7 +4,7 @@ function compileLightingNotes(blocks,presets,length){
  if(!Array.isArray(blocks)||blocks.length>4096)throw Error("Too many lighting blocks");
  var slots={};presets.forEach(function(p){slots[p.note]=true;});
  var notes=blocks.map(function(b){
-  if(!b||!Number.isInteger(b.note)||b.note<0||b.note>127||!slots[b.note])throw Error("Unknown preset");
+  if(!b||(typeof b.note!=="number"||!isFinite(b.note)||Math.floor(b.note)!==b.note)||b.note<0||b.note>127||!slots[b.note])throw Error("Unknown preset");
   if(typeof b.start!=="number"||!isFinite(b.start)||b.start<0||typeof b.duration!=="number"||!isFinite(b.duration)||b.duration<0.25||b.start+b.duration>length+1e-7)throw Error("Block outside clip");
   return {pitch:b.note,start_time:b.start,duration:b.duration,velocity:100,probability:1,mute:0};
  }).sort(function(a,b){return a.pitch-b.pitch||a.start_time-b.start_time;});
