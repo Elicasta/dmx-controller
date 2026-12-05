@@ -116,7 +116,9 @@
             74,
             490,
             42
-          ]
+          ],
+          "tabmode": 0,
+          "valuemode": 0
         }
       },
       {
@@ -430,7 +432,7 @@
           "id": "bang",
           "maxclass": "message",
           "patching_rect": [
-            460,
+            600,
             175,
             45,
             22
