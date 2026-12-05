@@ -42,3 +42,26 @@ Clone the official OFL repo and run `node build-ofl.cjs /path/to/ofl` to generat
 ## LumaRig desktop visualizer link
 
 Build the desktop branch `integration/lumarig-live-visualizer`. Patch the same fixture universes, start addresses and footprints in both apps. Open the desktop Visualizer and click Follow Ableton preview. Enable Send to LumaRig in Max, then play a lighting clip. Max sends only fixture RGB preview frames to loopback UDP 47779 through Node for Max. No dependencies are needed beyond Max's bundled Node. The visualizer reports matched fixture counts; unmapped lights are dark. If frames stop, the overlay goes dark within 750ms plus polling delay. Switch Follow off to return to the local desktop visualizer. This link does not arm or modify physical outputs, and existing physical DMX remains independently controlled by the desktop. Use a disconnected rig during verification. Moving head positions, actual profile identity, transport seek and host/device installation still need validation. Do not run multiple preview senders simultaneously.
+
+## Designer, groups and service rundown (development)
+
+Keep `lumarig-designer.js` alongside the other Max source files. The Designer is embedded below the preview; this source patch is not a packaged `.amxd`. Open it in Max for Live on a dedicated lighting MIDI track, not inside a Rack.
+
+### Timeline
+
+Select the lighting MIDI clip in Live, click Load Clip, and use the bank dropdown to filter service looks, washes, pulses/chases or custom slots. Drag a named preset onto its row; click empty lane space to insert a short block. Drag a block to move it or its right edge to resize. Delete only removes the selected block from the draft. Stop Live, click Write MIDI and inspect the native clip. The editor uses note IDs to preserve existing note properties on moves; additions, changes and deletions are separate API calls, not an atomic transaction. Discard reloads the original clip. If the clip changed externally, reload before writing. The same MIDI note cannot overlap itself. Use distinct preset slots to layer independent groups. Capture records one held pad at a time while the loaded clip is playing; release before stopping or crossing a loop boundary, then stop Live and write. Capture is a draft, not immediate MIDI recording. Fades are still set on presets/device controls, not per-block automation. All Max UI and Live API behavior must be tested in the host.
+
+### Setup wizard
+
+1. Catalog: use Load OFL above the Designer and select the generated catalog; run `wizardsearch ADJ` (or another manufacturer/model) in Designer command. Select a model result.
+2. Groups: use `addgroup Choir` to create a new group, select a group, and use Remove selected to remove an unused group. The engine rejects deletion while fixtures or named presets refer to it. Existing starter slots can be filled without overwriting any existing preset; 37 starters use notes 36–72. Add a custom preset with `newpreset Name | House warm white at 50% | 1 | 2` or edit a specific slot in the existing preset editor.
+3. Patch: choose mode/group, adjust universe/address/quantity, then Add fixtures. Verify exact channel mode before any physical use. Address collisions and footprint overflow reject the entire batch. Use `movefixture u1a1 Choir` or `unpatch u1a1` in Designer command. Advanced manual `patchfixture` commands remain available.
+4. Review the fixture list and use the offline preview. A desktop follow link remains preview-only. No hardware output is armed or sent.
+
+### Services (Session View first)
+
+Create one scene per song, with audio/stems and one MIDI lighting clip on the dedicated lighting track. Name scenes uniquely, e.g. Coritos de Fuego, Hineh Ma Tov, Anthems. Scan Live Set reads scenes in order. `saveset Sunday Service` saves linked scenes in native order (scenes without lighting clips are omitted and reported). To curate the scanned list, use `removesong 2`, `addsong 3` (1-based Live scene index), `movesong 3 1` (1-based draft rows), then `saveserviceorder Sunday Service`. Prev/Next selects a saved service and Load service resolves it against the current set. Song identity is scene name plus lighting clip name, not a transient Live object ID. Missing matches are flagged; rename or duplicate scenes only after relinking. Launch selected and Next song explicitly fire the validated Live scene, which starts all its tracks according to Live quantization. The current playing scene on the lighting track highlights in green. Native Scene Follow Actions can advance songs automatically; Designer does not change them or automatically launch audio. Save the `.als` to persist music, lighting MIDI clips and device metadata. Service lists store links rather than media or independent copied shows. Arrangement locator support and cross-set show migration are not implemented in this version.
+
+### Verification
+
+Run `node --test max-for-live/*.test.cjs`. Host smoke-test: reopen Live Set; check preset bank and service persistence; drag, resize, write, undo, capture a held pad; launch and skip songs; disconnect preview; check a real patch. Physical DMX output and distributable Max device remain pending.
