@@ -1082,201 +1082,18 @@
               80,
               70,
               920,
-              890
+              680
             ],
             "openinpresentation": 1,
             "default_fontsize": 12,
             "boxes": [
               {
                 "box": {
-                  "id": "slotlabel",
-                  "maxclass": "comment",
-                  "patching_rect": [
-                    8,
-                    480,
-                    120,
-                    20
-                  ],
-                  "text": "MIDI note (0–127)",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    8,
-                    480,
-                    120,
-                    20
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "slot",
-                  "maxclass": "number",
-                  "patching_rect": [
-                    132,
-                    480,
-                    55,
-                    22
-                  ],
-                  "minimum": 0,
-                  "maximum": 127,
-                  "presentation": 1,
-                  "presentation_rect": [
-                    132,
-                    480,
-                    55,
-                    22
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "draftlabel",
-                  "maxclass": "comment",
-                  "patching_rect": [
-                    8,
-                    507,
-                    495,
-                    18
-                  ],
-                  "text": "Name | group effects separated by ; | fade in | fade out",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    8,
-                    507,
-                    495,
-                    18
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "draft",
-                  "maxclass": "textedit",
-                  "patching_rect": [
-                    8,
-                    527,
-                    490,
-                    42
-                  ],
-                  "keymode": 0,
-                  "presentation": 1,
-                  "presentation_rect": [
-                    8,
-                    527,
-                    490,
-                    42
-                  ],
-                  "tabmode": 0,
-                  "valuemode": 0
-                }
-              },
-              {
-                "box": {
-                  "id": "save",
-                  "maxclass": "message",
-                  "patching_rect": [
-                    8,
-                    575,
-                    55,
-                    22
-                  ],
-                  "text": "Save",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    8,
-                    575,
-                    55,
-                    22
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "prev",
-                  "maxclass": "message",
-                  "patching_rect": [
-                    75,
-                    575,
-                    65,
-                    22
-                  ],
-                  "text": "Preview",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    75,
-                    575,
-                    65,
-                    22
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "del",
-                  "maxclass": "message",
-                  "patching_rect": [
-                    152,
-                    575,
-                    85,
-                    22
-                  ],
-                  "text": "Delete slot",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    152,
-                    575,
-                    85,
-                    22
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "banklabel",
-                  "maxclass": "comment",
-                  "patching_rect": [
-                    510,
-                    480,
-                    250,
-                    20
-                  ],
-                  "text": "Saved presets (MIDI note numbers)",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    510,
-                    480,
-                    250,
-                    20
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "library",
-                  "maxclass": "textedit",
-                  "patching_rect": [
-                    510,
-                    505,
-                    370,
-                    92
-                  ],
-                  "readonly": 1,
-                  "presentation": 1,
-                  "presentation_rect": [
-                    510,
-                    505,
-                    370,
-                    92
-                  ]
-                }
-              },
-              {
-                "box": {
                   "id": "state",
                   "maxclass": "message",
                   "patching_rect": [
                     8,
-                    604,
+                    480,
                     872,
                     22
                   ],
@@ -1284,28 +1101,8 @@
                   "presentation": 1,
                   "presentation_rect": [
                     8,
-                    604,
+                    480,
                     872,
-                    22
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "stoppreview",
-                  "maxclass": "message",
-                  "patching_rect": [
-                    8,
-                    632,
-                    96,
-                    22
-                  ],
-                  "text": "Stop Preview",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    8,
-                    632,
-                    96,
                     22
                   ]
                 }
@@ -1316,7 +1113,7 @@
                   "maxclass": "jsui",
                   "patching_rect": [
                     8,
-                    660,
+                    508,
                     872,
                     140
                   ],
@@ -1326,148 +1123,9 @@
                   "presentation": 1,
                   "presentation_rect": [
                     8,
-                    660,
+                    508,
                     872,
                     140
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "catalogbtn",
-                  "maxclass": "message",
-                  "patching_rect": [
-                    110,
-                    632,
-                    73,
-                    22
-                  ],
-                  "text": "Load OFL",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    110,
-                    632,
-                    73,
-                    22
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "rigbtn",
-                  "maxclass": "message",
-                  "patching_rect": [
-                    190,
-                    632,
-                    70,
-                    22
-                  ],
-                  "text": "Show Rig",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    190,
-                    632,
-                    70,
-                    22
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "rigimport",
-                  "maxclass": "message",
-                  "patching_rect": [
-                    267,
-                    632,
-                    80,
-                    22
-                  ],
-                  "text": "Import Rig",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    267,
-                    632,
-                    80,
-                    22
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "righelp",
-                  "maxclass": "comment",
-                  "patching_rect": [
-                    8,
-                    805,
-                    872,
-                    20
-                  ],
-                  "text": "Fixtures: searchfixtures ADJ | patchfixture 0 0 1 1 8 Back Row | unpatch u1a1",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    8,
-                    805,
-                    872,
-                    20
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "rigentry",
-                  "maxclass": "message",
-                  "patching_rect": [
-                    8,
-                    829,
-                    872,
-                    22
-                  ],
-                  "text": "searchfixtures ADJ",
-                  "presentation": 1,
-                  "presentation_rect": [
-                    8,
-                    829,
-                    872,
-                    22
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "previewlink",
-                  "maxclass": "toggle",
-                  "patching_rect": [
-                    355,
-                    631,
-                    24,
-                    24
-                  ],
-                  "presentation": 1,
-                  "presentation_rect": [
-                    355,
-                    631,
-                    24,
-                    24
-                  ]
-                }
-              },
-              {
-                "box": {
-                  "id": "previewlinklabel",
-                  "maxclass": "comment",
-                  "text": "Send to LumaRig",
-                  "patching_rect": [
-                    384,
-                    632,
-                    130,
-                    22
-                  ],
-                  "presentation": 1,
-                  "presentation_rect": [
-                    384,
-                    632,
-                    130,
-                    22
                   ]
                 }
               },
@@ -1503,15 +1161,15 @@
                   "patching_rect": [
                     8,
                     420,
-                    880,
+                    730,
                     20
                   ],
-                  "text": "Designer command | saveset Sunday | setupmoments | momentclip 4 68 | addsong 3",
+                  "text": "Quick commands  |  Advanced preset and fixture tools available on the right",
                   "presentation": 1,
                   "presentation_rect": [
                     8,
                     420,
-                    880,
+                    730,
                     20
                   ]
                 }
@@ -1522,9 +1180,9 @@
                   "maxclass": "textedit",
                   "patching_rect": [
                     8,
-                    442,
+                    444,
                     790,
-                    30
+                    28
                   ],
                   "keymode": 0,
                   "tabmode": 0,
@@ -1532,9 +1190,9 @@
                   "presentation": 1,
                   "presentation_rect": [
                     8,
-                    442,
+                    444,
                     790,
-                    30
+                    28
                   ]
                 }
               },
@@ -1544,7 +1202,7 @@
                   "maxclass": "message",
                   "patching_rect": [
                     808,
-                    446,
+                    447,
                     60,
                     22
                   ],
@@ -1552,7 +1210,7 @@
                   "presentation": 1,
                   "presentation_rect": [
                     808,
-                    446,
+                    447,
                     60,
                     22
                   ]
@@ -2145,13 +1803,888 @@
                     ""
                   ]
                 }
+              },
+              {
+                "box": {
+                  "id": "toolwindow",
+                  "maxclass": "newobj",
+                  "text": "p Advanced Tools",
+                  "patching_rect": [
+                    20,
+                    1030,
+                    180,
+                    22
+                  ],
+                  "numinlets": 4,
+                  "numoutlets": 11,
+                  "outlettype": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "patcher": {
+                    "fileversion": 1,
+                    "appversion": {
+                      "major": 8,
+                      "minor": 6,
+                      "revision": 0,
+                      "architecture": "x64",
+                      "modernui": 1
+                    },
+                    "rect": [
+                      100,
+                      100,
+                      884,
+                      400
+                    ],
+                    "openinpresentation": 1,
+                    "default_fontsize": 12,
+                    "boxes": [
+                      {
+                        "box": {
+                          "id": "slotlabel",
+                          "maxclass": "comment",
+                          "patching_rect": [
+                            12,
+                            36,
+                            120,
+                            20
+                          ],
+                          "text": "MIDI note (0–127)",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            12,
+                            36,
+                            120,
+                            20
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "slot",
+                          "maxclass": "number",
+                          "patching_rect": [
+                            140,
+                            34,
+                            55,
+                            22
+                          ],
+                          "minimum": 0,
+                          "maximum": 127,
+                          "presentation": 1,
+                          "presentation_rect": [
+                            140,
+                            34,
+                            55,
+                            22
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "draftlabel",
+                          "maxclass": "comment",
+                          "patching_rect": [
+                            12,
+                            64,
+                            495,
+                            18
+                          ],
+                          "text": "Name | group effects separated by ; | fade in | fade out",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            12,
+                            64,
+                            495,
+                            18
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "draft",
+                          "maxclass": "textedit",
+                          "patching_rect": [
+                            12,
+                            85,
+                            490,
+                            65
+                          ],
+                          "keymode": 0,
+                          "presentation": 1,
+                          "presentation_rect": [
+                            12,
+                            85,
+                            490,
+                            65
+                          ],
+                          "tabmode": 0,
+                          "valuemode": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "save",
+                          "maxclass": "message",
+                          "patching_rect": [
+                            12,
+                            156,
+                            55,
+                            22
+                          ],
+                          "text": "Save",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            12,
+                            156,
+                            55,
+                            22
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "prev",
+                          "maxclass": "message",
+                          "patching_rect": [
+                            75,
+                            156,
+                            65,
+                            22
+                          ],
+                          "text": "Preview",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            75,
+                            156,
+                            65,
+                            22
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "del",
+                          "maxclass": "message",
+                          "patching_rect": [
+                            152,
+                            156,
+                            85,
+                            22
+                          ],
+                          "text": "Delete slot",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            152,
+                            156,
+                            85,
+                            22
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "banklabel",
+                          "maxclass": "comment",
+                          "patching_rect": [
+                            518,
+                            36,
+                            250,
+                            20
+                          ],
+                          "text": "Saved presets (MIDI note numbers)",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            518,
+                            36,
+                            250,
+                            20
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "library",
+                          "maxclass": "textedit",
+                          "patching_rect": [
+                            518,
+                            60,
+                            340,
+                            118
+                          ],
+                          "readonly": 1,
+                          "presentation": 1,
+                          "presentation_rect": [
+                            518,
+                            60,
+                            340,
+                            118
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "stoppreview",
+                          "maxclass": "message",
+                          "patching_rect": [
+                            12,
+                            206,
+                            96,
+                            22
+                          ],
+                          "text": "Stop Preview",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            12,
+                            206,
+                            96,
+                            22
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "catalogbtn",
+                          "maxclass": "message",
+                          "patching_rect": [
+                            12,
+                            268,
+                            73,
+                            22
+                          ],
+                          "text": "Load OFL",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            12,
+                            268,
+                            73,
+                            22
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "rigbtn",
+                          "maxclass": "message",
+                          "patching_rect": [
+                            95,
+                            268,
+                            70,
+                            22
+                          ],
+                          "text": "Show Rig",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            95,
+                            268,
+                            70,
+                            22
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "rigimport",
+                          "maxclass": "message",
+                          "patching_rect": [
+                            175,
+                            268,
+                            80,
+                            22
+                          ],
+                          "text": "Import Rig",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            175,
+                            268,
+                            80,
+                            22
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "righelp",
+                          "maxclass": "comment",
+                          "patching_rect": [
+                            12,
+                            240,
+                            846,
+                            20
+                          ],
+                          "text": "Fixtures: searchfixtures ADJ | patchfixture 0 0 1 1 8 Back Row | unpatch u1a1",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            12,
+                            240,
+                            846,
+                            20
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "rigentry",
+                          "maxclass": "message",
+                          "patching_rect": [
+                            12,
+                            296,
+                            846,
+                            24
+                          ],
+                          "text": "searchfixtures ADJ",
+                          "presentation": 1,
+                          "presentation_rect": [
+                            12,
+                            296,
+                            846,
+                            24
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "previewlink",
+                          "maxclass": "toggle",
+                          "patching_rect": [
+                            12,
+                            343,
+                            24,
+                            24
+                          ],
+                          "presentation": 1,
+                          "presentation_rect": [
+                            12,
+                            343,
+                            24,
+                            24
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "previewlinklabel",
+                          "maxclass": "comment",
+                          "text": "Send to LumaRig",
+                          "patching_rect": [
+                            42,
+                            343,
+                            130,
+                            22
+                          ],
+                          "presentation": 1,
+                          "presentation_rect": [
+                            42,
+                            343,
+                            130,
+                            22
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out1",
+                          "maxclass": "outlet",
+                          "index": 1,
+                          "patching_rect": [
+                            10,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out2",
+                          "maxclass": "outlet",
+                          "index": 2,
+                          "patching_rect": [
+                            40,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "in1",
+                          "maxclass": "inlet",
+                          "index": 1,
+                          "patching_rect": [
+                            10,
+                            395,
+                            25,
+                            25
+                          ],
+                          "numinlets": 0,
+                          "numoutlets": 1,
+                          "outlettype": [
+                            ""
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out3",
+                          "maxclass": "outlet",
+                          "index": 3,
+                          "patching_rect": [
+                            70,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out4",
+                          "maxclass": "outlet",
+                          "index": 4,
+                          "patching_rect": [
+                            100,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out5",
+                          "maxclass": "outlet",
+                          "index": 5,
+                          "patching_rect": [
+                            130,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "in2",
+                          "maxclass": "inlet",
+                          "index": 2,
+                          "patching_rect": [
+                            40,
+                            395,
+                            25,
+                            25
+                          ],
+                          "numinlets": 0,
+                          "numoutlets": 1,
+                          "outlettype": [
+                            ""
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "in3",
+                          "maxclass": "inlet",
+                          "index": 3,
+                          "patching_rect": [
+                            70,
+                            395,
+                            25,
+                            25
+                          ],
+                          "numinlets": 0,
+                          "numoutlets": 1,
+                          "outlettype": [
+                            ""
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "in4",
+                          "maxclass": "inlet",
+                          "index": 4,
+                          "patching_rect": [
+                            100,
+                            395,
+                            25,
+                            25
+                          ],
+                          "numinlets": 0,
+                          "numoutlets": 1,
+                          "outlettype": [
+                            ""
+                          ]
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out6",
+                          "maxclass": "outlet",
+                          "index": 6,
+                          "patching_rect": [
+                            160,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out7",
+                          "maxclass": "outlet",
+                          "index": 7,
+                          "patching_rect": [
+                            190,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out8",
+                          "maxclass": "outlet",
+                          "index": 8,
+                          "patching_rect": [
+                            220,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out9",
+                          "maxclass": "outlet",
+                          "index": 9,
+                          "patching_rect": [
+                            250,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out10",
+                          "maxclass": "outlet",
+                          "index": 10,
+                          "patching_rect": [
+                            280,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "out11",
+                          "maxclass": "outlet",
+                          "index": 11,
+                          "patching_rect": [
+                            310,
+                            430,
+                            25,
+                            25
+                          ],
+                          "numinlets": 1,
+                          "numoutlets": 0
+                        }
+                      },
+                      {
+                        "box": {
+                          "id": "tooltitle",
+                          "maxclass": "comment",
+                          "text": "ADVANCED TOOLS  /  Preset editing and fixture utilities",
+                          "patching_rect": [
+                            12,
+                            8,
+                            846,
+                            22
+                          ],
+                          "presentation": 1,
+                          "presentation_rect": [
+                            12,
+                            8,
+                            846,
+                            22
+                          ]
+                        }
+                      }
+                    ],
+                    "lines": [
+                      {
+                        "patchline": {
+                          "source": [
+                            "slot",
+                            0
+                          ],
+                          "destination": [
+                            "out1",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "save",
+                            0
+                          ],
+                          "destination": [
+                            "out2",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "in1",
+                            0
+                          ],
+                          "destination": [
+                            "draft",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "draft",
+                            0
+                          ],
+                          "destination": [
+                            "out3",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "prev",
+                            0
+                          ],
+                          "destination": [
+                            "out4",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "del",
+                            0
+                          ],
+                          "destination": [
+                            "out5",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "in2",
+                            0
+                          ],
+                          "destination": [
+                            "draft",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "in3",
+                            0
+                          ],
+                          "destination": [
+                            "library",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "in4",
+                            0
+                          ],
+                          "destination": [
+                            "slot",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "stoppreview",
+                            0
+                          ],
+                          "destination": [
+                            "out6",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "catalogbtn",
+                            0
+                          ],
+                          "destination": [
+                            "out7",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "rigbtn",
+                            0
+                          ],
+                          "destination": [
+                            "out8",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "rigimport",
+                            0
+                          ],
+                          "destination": [
+                            "out9",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "rigentry",
+                            0
+                          ],
+                          "destination": [
+                            "out10",
+                            0
+                          ]
+                        }
+                      },
+                      {
+                        "patchline": {
+                          "source": [
+                            "previewlink",
+                            0
+                          ],
+                          "destination": [
+                            "out11",
+                            0
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "box": {
+                  "id": "open_tools",
+                  "maxclass": "message",
+                  "text": "Advanced tools",
+                  "patching_rect": [
+                    746,
+                    420,
+                    130,
+                    22
+                  ],
+                  "presentation": 1,
+                  "presentation_rect": [
+                    746,
+                    420,
+                    130,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "tools_open",
+                  "maxclass": "message",
+                  "text": "open",
+                  "patching_rect": [
+                    220,
+                    1030,
+                    45,
+                    22
+                  ]
+                }
+              },
+              {
+                "box": {
+                  "id": "tools_pcontrol",
+                  "maxclass": "newobj",
+                  "text": "pcontrol",
+                  "patching_rect": [
+                    275,
+                    1030,
+                    65,
+                    22
+                  ]
+                }
               }
             ],
             "lines": [
               {
                 "patchline": {
                   "source": [
-                    "slot",
+                    "toolwindow",
                     0
                   ],
                   "destination": [
@@ -2163,8 +2696,8 @@
               {
                 "patchline": {
                   "source": [
-                    "save",
-                    0
+                    "toolwindow",
+                    1
                   ],
                   "destination": [
                     "output2",
@@ -2179,7 +2712,7 @@
                     0
                   ],
                   "destination": [
-                    "draft",
+                    "toolwindow",
                     0
                   ]
                 }
@@ -2187,8 +2720,8 @@
               {
                 "patchline": {
                   "source": [
-                    "draft",
-                    0
+                    "toolwindow",
+                    2
                   ],
                   "destination": [
                     "output3",
@@ -2199,8 +2732,8 @@
               {
                 "patchline": {
                   "source": [
-                    "prev",
-                    0
+                    "toolwindow",
+                    3
                   ],
                   "destination": [
                     "output4",
@@ -2211,8 +2744,8 @@
               {
                 "patchline": {
                   "source": [
-                    "del",
-                    0
+                    "toolwindow",
+                    4
                   ],
                   "destination": [
                     "output5",
@@ -2227,8 +2760,8 @@
                     0
                   ],
                   "destination": [
-                    "draft",
-                    0
+                    "toolwindow",
+                    1
                   ]
                 }
               },
@@ -2239,8 +2772,8 @@
                     0
                   ],
                   "destination": [
-                    "library",
-                    0
+                    "toolwindow",
+                    2
                   ]
                 }
               },
@@ -2263,16 +2796,16 @@
                     0
                   ],
                   "destination": [
-                    "slot",
-                    0
+                    "toolwindow",
+                    3
                   ]
                 }
               },
               {
                 "patchline": {
                   "source": [
-                    "stoppreview",
-                    0
+                    "toolwindow",
+                    5
                   ],
                   "destination": [
                     "output6",
@@ -2295,8 +2828,8 @@
               {
                 "patchline": {
                   "source": [
-                    "catalogbtn",
-                    0
+                    "toolwindow",
+                    6
                   ],
                   "destination": [
                     "output7",
@@ -2307,8 +2840,8 @@
               {
                 "patchline": {
                   "source": [
-                    "rigbtn",
-                    0
+                    "toolwindow",
+                    7
                   ],
                   "destination": [
                     "output8",
@@ -2319,8 +2852,8 @@
               {
                 "patchline": {
                   "source": [
-                    "rigimport",
-                    0
+                    "toolwindow",
+                    8
                   ],
                   "destination": [
                     "output9",
@@ -2331,8 +2864,8 @@
               {
                 "patchline": {
                   "source": [
-                    "rigentry",
-                    0
+                    "toolwindow",
+                    9
                   ],
                   "destination": [
                     "output10",
@@ -2343,8 +2876,8 @@
               {
                 "patchline": {
                   "source": [
-                    "previewlink",
-                    0
+                    "toolwindow",
+                    10
                   ],
                   "destination": [
                     "output11",
@@ -2564,6 +3097,42 @@
                   ],
                   "destination": [
                     "designer",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "open_tools",
+                    0
+                  ],
+                  "destination": [
+                    "tools_open",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "tools_open",
+                    0
+                  ],
+                  "destination": [
+                    "tools_pcontrol",
+                    0
+                  ]
+                }
+              },
+              {
+                "patchline": {
+                  "source": [
+                    "tools_pcontrol",
+                    0
+                  ],
+                  "destination": [
+                    "toolwindow",
                     0
                   ]
                 }
