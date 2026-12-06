@@ -5,12 +5,14 @@ import { fixtureGeometryState } from '../core/fixture-geometry';
 import { intersectBeamWithStage, type BeamSurface } from '../core/beam-intersection';
 import { cameraBasis, cameraOrbitFromPose, orbitVisualizerCamera, projectVisualizerPoint, visualizerCameraPreset, visualizerFlybyCamera, type VisualizerCamera, type VisualizerCameraPreset } from '../core/visualizer-camera';
 import { pointAlongRay, type EulerDegrees, type StageDimensions, type Vec3 } from '../core/geometry';
-import { findMode, readFixtureParameter, type PatchedFixture } from '../lib/fixtures';
+import { type PatchedFixture } from '../lib/fixtures';
+import { fixtureLightSample, visualizerDiagnosticFrame, visualizerFixtureFrame } from '../core/visualizer-light';
 import { stageElementPosition, type StageElement } from '../lib/stage';
 
 export type VisualizerSnapshot = {
   patch: PatchedFixture[];
   output: number[];
+  outputByUniverse?: Record<number, readonly number[]>;
   dimensions: StageDimensions;
   elements: StageElement[];
   blackout: boolean;
@@ -207,30 +209,10 @@ function shade(color: string, factor: number, alpha = 1) {
 }
 
 function fixtureColor(snapshot: VisualizerSnapshot, fixture: PatchedFixture): string {
-  if (snapshot.abletonPreview) {
-    const c = snapshot.abletonPreview[fixture.id] ?? [0,0,0];
-    const peak = Math.max(...c);
-    return peak ? `rgb(${c.map(v => Math.round(v * 255 / peak)).join(',')})` : '#000000';
-  }
-  const mode = findMode(fixture);
-  const has = (parameter: string) => mode?.channels.some((channel) => channel.parameter === parameter) ?? false;
-  const red = has('red') ? readFixtureParameter(snapshot.output, fixture, 'red') : 255;
-  const green = has('green') ? readFixtureParameter(snapshot.output, fixture, 'green') : 255;
-  const blue = has('blue') ? readFixtureParameter(snapshot.output, fixture, 'blue') : 255;
-  const white = has('white') ? readFixtureParameter(snapshot.output, fixture, 'white') : 0;
-  const amber = has('amber') ? readFixtureParameter(snapshot.output, fixture, 'amber') : 0;
-  const r = clamp(red + white * .7 + amber * .85, 0, 255);
-  const g = clamp(green + white * .7 + amber * .35, 0, 255);
-  const b = clamp(blue + white * .7, 0, 255);
-  return `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
+  return `rgb(${fixtureLightSample(snapshot,fixture).rgb.join(',')})`;
 }
-
 function fixtureIntensity(snapshot: VisualizerSnapshot, fixture: PatchedFixture): number {
-  if (snapshot.blackout) return 0;
-  if (snapshot.abletonPreview) return Math.max(...(snapshot.abletonPreview[fixture.id] ?? [0,0,0])) / 255;
-  const mode = findMode(fixture);
-  const hasDimmer = mode?.channels.some((channel) => channel.parameter === 'dimmer') ?? false;
-  return hasDimmer ? readFixtureParameter(snapshot.output, fixture, 'dimmer') / 255 : 1;
+  return fixtureLightSample(snapshot,fixture).level;
 }
 
 function polygon(ctx: CanvasRenderingContext2D, points: readonly Projected[]) {
@@ -475,7 +457,7 @@ function drawLightSpill(
     if (intensity <= .015) return;
 
     const geometry = fixtureGeometryState(
-      snapshot.output,
+      visualizerFixtureFrame(snapshot,fixture),
       fixture,
       index,
       snapshot.patch.length,
@@ -555,7 +537,7 @@ function drawBeams(
     if (intensity <= .01) return;
 
     const geometry = fixtureGeometryState(
-      snapshot.output,
+      visualizerFixtureFrame(snapshot,fixture),
       fixture,
       index,
       snapshot.patch.length,
@@ -575,7 +557,7 @@ function drawBeams(
       (quality === 'high' ? .22 : quality === 'quality' ? .19 : .16)
         * intensity
         * (.42 + haze * 1.1),
-      .025,
+      0,
       .52
     );
 
@@ -816,17 +798,29 @@ function drawCrowd(
 }
 function drawFixtureBodies(ctx: CanvasRenderingContext2D, snapshot: VisualizerSnapshot, camera: VisualizerCamera, width: number, height: number) {
   snapshot.patch.forEach((fixture, index) => {
-    const geometry = fixtureGeometryState(snapshot.output, fixture, index, snapshot.patch.length, snapshot.dimensions);
+    const geometry = fixtureGeometryState(visualizerFixtureFrame(snapshot,fixture), fixture, index, snapshot.patch.length, snapshot.dimensions);
     const point = projectVisualizerPoint(geometry.beam.origin, camera, width, height);
-    if (point.depth <= 0) return;
+    if (point.depth <= .02) return;
     const radius = clamp(80 / point.depth, 3, 8);
-    ctx.beginPath();
-    ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
-    ctx.fillStyle = '#151b21';
-    ctx.fill();
-    ctx.strokeStyle = fixture.labelColor ?? '#788a95';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
+    const sample=fixtureLightSample(snapshot,fixture);
+    const color=`rgb(${sample.rgb.join(',')})`;
+    ctx.save();
+    if(sample.level>.001){
+      ctx.globalCompositeOperation='lighter';
+      const glow=ctx.createRadialGradient(point.x,point.y,0,point.x,point.y,radius*3.4);
+      glow.addColorStop(0,rgba(color, .6*sample.level));
+      glow.addColorStop(.35,rgba(color,.3*sample.level));
+      glow.addColorStop(1,rgba(color,0));
+      ctx.fillStyle=glow;ctx.beginPath();ctx.arc(point.x,point.y,radius*3.4,0,Math.PI*2);ctx.fill();
+      ctx.globalCompositeOperation='source-over';
+    }
+    ctx.beginPath();ctx.arc(point.x,point.y,radius,0,Math.PI*2);
+    ctx.fillStyle='#151b21';ctx.fill();
+    if(sample.level>.001){
+      ctx.fillStyle=rgba(color,sample.level);ctx.beginPath();ctx.arc(point.x,point.y,radius*.79,0,Math.PI*2);ctx.fill();
+    }
+    ctx.beginPath();ctx.arc(point.x,point.y,radius,0,Math.PI*2);
+    ctx.strokeStyle = fixture.labelColor ?? '#788a95';ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
   });
 }
 
@@ -1170,6 +1164,10 @@ export default function Visualizer3D({
   const [orbit, setOrbit] = useState(() => cameraOrbitFromPose(visualizerCameraPreset('foh', snapshot.dimensions)));
   const [orthographicZoom, setOrthographicZoom] = useState(1);
   const [haze, setHaze] = useState(.68);
+  const [testLights,setTestLights]=useState(false);
+  const renderSnapshot=useMemo(()=>testLights?{...snapshot,blackout:false,abletonPreview:visualizerDiagnosticFrame(snapshot.patch)}:snapshot,[snapshot,testLights]);
+  const renderSnapshotRef=useRef(renderSnapshot);
+  renderSnapshotRef.current=renderSnapshot;
   const [showCrowd, setShowCrowd] = useState(false);
   const [showLabels, setShowLabels] = useState(()=>localStorage.getItem('lumarig.visualizer.labels.v1')!=='off');
   const [quality, setQuality] = useState<VisualizerQuality>('quality');
@@ -1295,6 +1293,7 @@ export default function Visualizer3D({
 
     const draw = (now: number) => {
       if (disposed) return;
+      const snapshot=renderSnapshotRef.current;
       const targetFps = quality === 'high' ? 60 : quality === 'quality' ? 30 : 24;
       if (now - lastDraw >= 1000 / targetFps) {
         lastDraw = now;
@@ -1340,12 +1339,11 @@ export default function Visualizer3D({
         drawFloorGrid(context, camera, snapshot.dimensions, cssWidth, cssHeight, quality);
         drawStageDeck(context, camera, snapshot.dimensions, cssWidth, cssHeight);
         cameraRef.current = camera;
-        drawLightSpill(context, snapshot, camera, cssWidth, cssHeight, haze, quality);
-        drawBeams(context, snapshot, camera, cssWidth, cssHeight, haze, quality);
-
         const faces = snapshot.elements.flatMap((element) => objectFaces(element, snapshot.dimensions, camera, cssWidth, cssHeight));
         drawFaces(context, faces, mediaRef.current, quality, selectedElementId ?? undefined, showLabels);
         drawAssetDetails(context, snapshot.elements, snapshot.dimensions, camera, cssWidth, cssHeight, selectedElementId ?? undefined, quality);
+        drawLightSpill(context, snapshot, camera, cssWidth, cssHeight, haze, quality);
+        drawBeams(context, snapshot, camera, cssWidth, cssHeight, haze, quality);
         drawFixtureBodies(context, snapshot, camera, cssWidth, cssHeight);
         if (showCrowd) drawCrowd(context, camera, snapshot.dimensions, cssWidth, cssHeight, quality);
 
@@ -1368,7 +1366,7 @@ export default function Visualizer3D({
       disposed = true;
       window.cancelAnimationFrame(frame);
     };
-  }, [snapshot, orbit, haze, showCrowd, quality, compact, playingFlyby, cameraSelection, orthographicZoom, target, mediaRevision, selectedElementId, showLabels]);
+  }, [orbit, haze, showCrowd, quality, compact, playingFlyby, cameraSelection, orthographicZoom, target, mediaRevision, selectedElementId, showLabels]);
 
   function beginOrbit(event: ReactPointerEvent<HTMLCanvasElement>) {
     if (event.button !== 0 && event.pointerType === 'mouse') return;
@@ -1447,6 +1445,7 @@ export default function Visualizer3D({
       </div>
       <div className="visualizer-playback-tools">
         <button onClick={() => selectCamera('foh')}>Reset View</button>
+        <button aria-pressed={testLights} onClick={()=>setTestLights(v=>!v)}>{testLights?'Stop light test':'Test lights (visual only)'}</button>
         <button className={playingFlyby ? 'active' : ''} onClick={toggleFlyby}>{playingFlyby ? 'Stop Flyby' : '▶ Flyby'}</button>
         <button onClick={() => setShowCrowd((value) => !value)} aria-pressed={showCrowd}>Crowd {showCrowd ? 'On' : 'Off'}</button>
         <button aria-pressed={showLabels} onClick={()=>{const next=!showLabels;setShowLabels(next);localStorage.setItem('lumarig.visualizer.labels.v1',next?'on':'off');window.dispatchEvent(new Event('lumarig-labels-changed'));}}>Labels {showLabels?'On':'Off'}</button>
@@ -1454,12 +1453,15 @@ export default function Visualizer3D({
       </div>
       {!compact && <label className="visualizer-haze"><span>Haze {Math.round(haze * 100)}%</span><input type="range" min="0" max="1" step=".02" value={haze} onChange={(event) => setHaze(Number(event.target.value))}/></label>}
     </div>
+    <div role="status" className="visualizer-light-source" style={{position:'absolute',right:12,bottom:36,zIndex:2,pointerEvents:'none',fontSize:11,color:'#d0d9e2',background:'#101820c9',padding:'4px 8px',borderRadius:4}}>
+      {testLights?'VIRTUAL TEST · NO DMX':snapshot.blackout?'BLACKOUT':snapshot.abletonPreview!==undefined?'ABLETON PREVIEW':'LOCAL OUTPUT'} · {renderSnapshot.patch.filter(f=>fixtureIntensity(renderSnapshot,f)>.001).length}/{renderSnapshot.patch.length} lit
+    </div>
     <div className="visualizer-fixture-state-list" aria-hidden="true" hidden>
       {snapshot.patch.map((fixture) => <span
         key={fixture.id}
         data-fixture={fixture.id}
-        data-level={fixtureIntensity(snapshot, fixture)}
-        data-color={fixtureColor(snapshot, fixture)}
+        data-level={fixtureIntensity(renderSnapshot, fixture)}
+        data-color={fixtureColor(renderSnapshot, fixture)}
       />)}
     </div>
     <canvas

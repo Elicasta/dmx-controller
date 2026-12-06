@@ -713,6 +713,7 @@ export default function App() {
   const [universe, setUniverse] = useState<number[]>(makeUniverse);
   const universeRef = useRef<number[]>(makeUniverse());
   const [outputUniverse, setOutputUniverse] = useState<number[]>(makeUniverse);
+  const [visualizerUniverses,setVisualizerUniverses]=useState<Record<number,number[]>>(()=>({1:makeUniverse()}));
   const outputUniverseRef = useRef<number[]>(makeUniverse());
   const [patch, setPatch] = useState<PatchedFixture[]>(loadPatch);
   const patchRef = useRef(patch);
@@ -1554,7 +1555,7 @@ export default function App() {
     ? stageElementPosition(selectedStageElement, stageSettings.dimensions)
     : { x: 0, y: 0, z: 0 };
   const abletonPreviewColors=useMemo(()=>abletonPreviewEnabled?matchAbletonPreview(abletonPreviewFrame,patch):undefined,[abletonPreviewEnabled,abletonPreviewFrame,patch]);
-  const stageSnapshot=useMemo(()=>({patch,output:outputUniverse,dimensions:stageSettings.dimensions,elements:stageElements,blackout:runtimeBlackout,abletonPreview:abletonPreviewColors}),[patch,outputUniverse,stageSettings.dimensions,stageElements,runtimeBlackout,abletonPreviewColors]);
+  const stageSnapshot=useMemo(()=>({patch,output:outputUniverse,outputByUniverse:visualizerUniverses,dimensions:stageSettings.dimensions,elements:stageElements,blackout:runtimeBlackout,abletonPreview:abletonPreviewColors}),[patch,outputUniverse,visualizerUniverses,stageSettings.dimensions,stageElements,runtimeBlackout,abletonPreviewColors]);
   useStagePublisher(stageSnapshot);
   const midiControls = useMemo(() => [...buildControlRegistry(patch),...FX_RECIPES.map(recipe=>({id:'recipe:'+recipe.id,label:recipe.name,group:'FX recipes',type:'button' as const,commandPath:'effect.start',supportsPressRelease:false}))], [patch]);
   const midiControlGroups = useMemo(() => {
@@ -1804,6 +1805,7 @@ export default function App() {
     setUniverse(result.baseFrame);
     outputUniverseRef.current = result.frame;
     setOutputUniverse(result.frame);
+    setVisualizerUniverses(previous=>({...previous,[result.universe]:result.frame}));
     setRuntimeBlackout(runtimeRef.current?.snapshot.blackout ?? false);
     try { await outputRouterRef.current?.route(result.universe, result.frame); }
     catch (error) { setMessage(`Output update failed: ${String(error)}`); }
@@ -1821,6 +1823,8 @@ export default function App() {
   }
 
   async function dispatchControl(command: ControlCommand, source: ControlSource = 'ui') {
+    // Deliberately reclaim local visualization for an operator's lighting adjustment.
+    if (source === 'ui' && ['fixture.attribute','fixture.color','fixture.flash.set','group.color','group.master.set','master.set','frame.update','frame.replace'].includes(command.type)) setAbletonPreviewEnabled(false);
     const before=runtimeRef.current!.baseFrame;
     const result = runtimeRef.current!.dispatch(controlCommand(source, command));
     const origin=timelineRecordingOrigin.current;
@@ -6635,7 +6639,7 @@ export default function App() {
 
       {midiMapOpen&&<div className="midi-map-modal" role="dialog" aria-modal="true" aria-label="MIDI mapping"><button className="modal-scrim" aria-label="Close MIDI mapping" onClick={()=>setMidiMapOpen(false)}/><div className="midi-map-dialog"><button onClick={()=>setMidiMapOpen(false)}>Close MIDI Map</button><section className="console-panel midi-mapping-console"><header><div><span>MIDI ASSIGNER</span><h2>Map controls</h2></div><b>{midiMappings.length} mappings</b></header><div className="midi-add-row"><select value={newMidiTarget} onChange={(event) => setNewMidiTarget(event.target.value)}>{midiControlGroups.map(([group, controls]) => <optgroup key={group} label={group}>{controls.map((control) => <option key={control.id} value={control.id}>{control.label}</option>)}</optgroup>)}</select><button className="console-primary" onClick={() => beginMidiAssignment()}>Add + Learn</button></div><div className="midi-map-list">{midiMappings.map((mapping) => { const control = midiControls.find((item) => item.id === mapping.target); const learning = midiLearnMappingId === mapping.id; return <div className={`midi-map-row ${learning ? 'is-learning' : ''}`} key={mapping.id}><strong>{control?.label ?? 'Unavailable'}</strong><span>{learning ? 'Move or press a control…' : midiBindingLabel(mapping)}</span><button onClick={() => setMidiLearnMappingId(learning ? null : mapping.id)}>{learning ? 'Cancel' : 'Learn'}</button><button onClick={() => removeMidiAssignment(mapping.id)}>Remove</button></div>; })}</div></section></div></div>}
       {stageMonitorOpen&&<StageMonitor floating snapshot={stageSnapshot} onClose={()=>setStageMonitorOpen(false)}/>}
-      <div className="workspace-utility-bar"><button onClick={()=>setStageMonitorOpen(v=>!v)}>Visualizer</button><button aria-pressed={abletonPreviewEnabled} onClick={()=>setAbletonPreviewEnabled(v=>!v)}>{abletonPreviewEnabled?(abletonPreviewFrame?'Ableton preview · '+Object.keys(abletonPreviewColors??{}).length+'/'+patch.length+' matched':'Ableton preview · waiting'):'Follow Ableton preview'}</button><button onClick={()=>setMidiMapOpen(true)}>MIDI Map</button></div>
+      <div className="workspace-utility-bar"><button onClick={()=>setStageMonitorOpen(v=>!v)}>Visualizer</button><button aria-pressed={abletonPreviewEnabled} onClick={()=>setAbletonPreviewEnabled(v=>!v)}>{abletonPreviewEnabled?(abletonPreviewFrame?'Ableton preview · '+Object.keys(abletonPreviewColors??{}).length+'/'+patch.length+' matched':'Ableton preview · waiting (click for local)'):'Local preview · follow Ableton'}</button><button onClick={()=>setMidiMapOpen(true)}>MIDI Map</button></div>
       <footer className="console-footer console-status-strip">
         <div className="status-connections">
           <button className={dmxStatus.connected ? 'healthy' : ''} onClick={() => { setWorkspace('build'); setSetupView('settings'); }}><i />DMX <b>{dmxStatus.connected ? 'ONLINE' : 'VIRTUAL'}</b></button>
