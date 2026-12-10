@@ -1,0 +1,114 @@
+name: Publish signed Easy Rehearsal (Apple Silicon)
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'easy-rehearsal-v*'
+permissions:
+  contents: read
+concurrency:
+  group: easy-rehearsal-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: macos-15
+    environment: easy-rehearsal-release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+      - name: Gate reviewed source and version
+        env:
+          REVIEWED: ${{ vars.REHEARSAL_PUBLIC_SOURCE_REVIEWED }}
+        run: |
+          test "$REVIEWED" = "yes" || { echo "Review source and packaged data for public disclosure before enabling release."; exit 1; }
+          test -f src/components/GroupProgrammer.tsx
+          test -f src-tauri/tauri.rehearsal.release.conf.json
+          VERSION=$(node -p "require('./package.json').version")
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            test "$GITHUB_REF_NAME" = "easy-rehearsal-v$VERSION"
+          else
+            test "$GITHUB_REF_NAME" = "easy-rehearsal-updater"
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run check:version
+      - run: npm test
+      - run: npm run build
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - name: Additional source tests
+        run: node --test migration/*.test.mjs migration/anyma-original/*.test.cjs max-for-live/link/*.test.cjs
+      - name: Configure signing
+        env:
+          PUBLIC_KEY: ${{ secrets.TAURI_SIGNING_PUBLIC_KEY }}
+          PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          GH_TOKEN: ${{ secrets.DMX_RELEASE_TOKEN }}
+        run: |
+          test -n "$PUBLIC_KEY"
+          test -n "$PRIVATE_KEY"
+          test -n "$KEY_PASSWORD"
+          test -n "$GH_TOKEN"
+          node -e "const fs=require('fs'),p='src-tauri/tauri.rehearsal.release.conf.json',c=JSON.parse(fs.readFileSync(p));c.plugins.updater.pubkey=process.env.PUBLIC_KEY;fs.writeFileSync(p,JSON.stringify(c,null,2))"
+      - name: Build signed app
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: npm run tauri -- build --config src-tauri/tauri.rehearsal.release.conf.json --target aarch64-apple-darwin --bundles app
+      - name: Prepare versioned artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir release-out
+          ARCHIVE="$(find src-tauri/target target -type f -name '*.app.tar.gz' 2>/dev/null | head -1 || true)"
+          test -n "$ARCHIVE"
+          test -s "$ARCHIVE.sig"
+          tar -tzf "$ARCHIVE" >/dev/null
+          cp "$ARCHIVE" "release-out/LumaRig-Easy-Rehearsal-$VERSION-aarch64.app.tar.gz"
+          cp "$ARCHIVE.sig" "release-out/LumaRig-Easy-Rehearsal-$VERSION-aarch64.app.tar.gz.sig"
+          python3 - <<'PY'
+          import json, os, pathlib, datetime
+          v=os.environ['VERSION']
+          name=f'LumaRig-Easy-Rehearsal-{v}-aarch64.app.tar.gz'
+          signature=pathlib.Path('release-out',name+'.sig').read_text().strip()
+          assert signature
+          manifest={'version':v,'notes':'LumaRig Easy Rehearsal '+v,'pub_date':datetime.datetime.now(datetime.timezone.utc).isoformat(),'platforms':{'darwin-aarch64':{'signature':signature,'url':f'https://github.com/Elicasta/dmx-controller-releases/releases/download/easy-rehearsal-v{v}/{name}'}}}
+          pathlib.Path('release-out/latest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: easy-rehearsal-signed
+          path: release-out/
+          if-no-files-found: error
+      - name: Publish rehearsal artifacts, then channel manifest
+        env:
+          GH_TOKEN: ${{ secrets.DMX_RELEASE_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          REPO=Elicasta/dmx-controller-releases
+          TAG="easy-rehearsal-v$VERSION"
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Version already published; use a new version."
+            exit 1
+          fi
+          if gh release view easy-rehearsal --repo "$REPO" >/dev/null 2>&1; then
+            mkdir previous
+            gh release download easy-rehearsal --repo "$REPO" --pattern latest.json --dir previous
+            python3 - <<'PY'
+          import json, os
+          def v(s): return tuple(map(int,s.split('.')))
+          assert v(os.environ['VERSION'])>v(json.load(open('previous/latest.json'))['version']), 'Version must increase'
+          PY
+          fi
+          gh release create "$TAG" release-out/*.app.tar.gz release-out/*.sig --repo "$REPO" --prerelease --latest=false --title "LumaRig Easy Rehearsal $VERSION" --notes "Signed Apple Silicon rehearsal build. Keep production app untouched."
+          if ! gh release view easy-rehearsal --repo "$REPO" >/dev/null 2>&1; then
+            gh release create easy-rehearsal --repo "$REPO" --prerelease --latest=false --title "Easy Rehearsal updater channel" --notes "Rehearsal manifest only; stable feed is separate."
+          fi
+          gh release upload easy-rehearsal release-out/latest.json --repo "$REPO" --clobber
