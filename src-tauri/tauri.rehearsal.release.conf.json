@@ -1,0 +1,32 @@
+{
+  "productName": "LumaRig Easy Rehearsal",
+  "identifier": "com.eccreative.dmxcontroller.easyrehearsal",
+  "bundle": {
+    "createUpdaterArtifacts": true,
+    "targets": [
+      "app"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "__TAURI_UPDATER_PUBKEY__",
+      "endpoints": [
+        "https://github.com/Elicasta/dmx-controller-releases/releases/download/easy-rehearsal/latest.json"
+      ]
+    }
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "LumaRig Easy Rehearsal",
+        "width": 1280,
+        "height": 900,
+        "minWidth": 820,
+        "minHeight": 650,
+        "resizable": true,
+        "fullscreen": false,
+        "dragDropEnabled": false
+      }
+    ]
+  }
+}
