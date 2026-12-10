@@ -50,7 +50,12 @@ pub async fn check_for_update(
 pub async fn install_update(
     app: AppHandle,
     state: State<'_, UpdateState>,
+    dmx: State<'_, crate::dmx::DmxEngine>,
+    midi: State<'_, crate::midi::MidiEngine>,
 ) -> Result<(), String> {
+    if dmx.status().connected || midi.status().connected {
+        return Err("Disconnect physical DMX and MIDI before installing an update.".into());
+    }
     let update = state
         .0
         .lock()
@@ -58,10 +63,11 @@ pub async fn install_update(
         .take()
         .ok_or_else(|| "No update is ready to install. Check for updates again.".to_string())?;
 
-    update
-        .download_and_install(|_, _| {}, || {})
-        .await
-        .map_err(|error| error.to_string())?;
+    let bytes = update.download(|_, _| {}, || {}).await.map_err(|error| error.to_string())?;
+    if dmx.status().connected || midi.status().connected {
+        return Err("DMX or MIDI reconnected during download. Update cancelled.".into());
+    }
+    update.install(bytes).map_err(|error| error.to_string())?;
 
     app.request_restart();
     Ok(())
